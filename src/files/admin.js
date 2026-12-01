@@ -4,9 +4,9 @@ import { createFolderLoader, normalizeMegaFolder, validSlug, fail } from './mega
 import {trackingActions,trackingReadActions,handleFileTracking} from './admin-tracking.js';
 
 export const fileReadActions = ['cloud-storage','cloud-storage-companies','client-files','client-file-links',...trackingReadActions];
-export const fileActions = [...fileReadActions, 'client-files-save', 'client-files-status', 'client-files-delete', 'client-file-link-disable',...trackingActions];
-const fields = 'id,company_id,title,slug,description,public_token,active,version,source_version,created_at';
-const linkFields = 'id,portal_id,name,type,token,enabled,source_version,parent_id,ancestor_ids,version,created_at';
+export const fileActions = [...fileReadActions, 'client-files-save', 'client-files-status', 'client-files-rotate', 'client-files-delete', 'client-file-link-disable',...trackingActions];
+const fields = 'id,company_id,title,slug,description,public_token,active,version,source_version,created_at,expires_at';
+const linkFields = 'id,portal_id,name,type,token,enabled,source_version,parent_id,ancestor_ids,version,created_at,expires_at';
 const loadMega = createFolderLoader();
 
 export async function handleClientFiles({ action, body, url, user, token, call, loadFolder = loadMega }) {
@@ -41,7 +41,7 @@ export async function handleClientFiles({ action, body, url, user, token, call, 
     if (!Number.isSafeInteger(page) || page<1 || page>10000) throw fail(400,'Invalid page.');
     const rows=await request(`/rest/v1/client_file_links?${scope}&select=${linkFields}&order=created_at.desc,id&offset=${(page-1)*50}&limit=51`);
     const items=rows.slice(0,50),ancestorIds=[...new Set(items.flatMap(item=>item.ancestor_ids))];
-    const ancestors=ancestorIds.length?await request(`/rest/v1/client_file_links?${scope}&id=in.(${ancestorIds.join(',')})&enabled=eq.true&select=id`):[];
+    const ancestors=ancestorIds.length?await request(`/rest/v1/client_file_links?${scope}&id=in.(${ancestorIds.join(',')})&enabled=eq.true&expires_at=gt.${encodeURIComponent(new Date().toISOString())}&select=id`):[];
     return {items:items.map(item=>({...item,ancestors_enabled:item.ancestor_ids.every(id=>ancestors.some(parent=>parent.id===id))})),page,hasMore:rows.length>50};
   }
   if (clients[0].crm_companies?.archived_at) throw fail(409, 'Restore the client before changing shared files.');
@@ -61,6 +61,12 @@ export async function handleClientFiles({ action, body, url, user, token, call, 
   }
   const base = '/rest/v1/client_file_shares';
   const target = id ? `${base}?id=eq.${id}&${scope}&version=eq.${body.version}&select=${fields}` : `${base}?on_conflict=owner_id,request_id&select=${fields}`;
+  if (action === 'client-files-rotate') {
+    if (!id || body.confirm !== 'rotate') throw fail(400,'Confirm replacing the portal link.');
+    const rows = await call(target,{method:'PATCH',body:{public_token:randomBytes(24).toString('base64url'),active:true},headers:{Prefer:'return=representation'}});
+    if (!rows?.[0]) throw fail(409,'The portal changed. Refresh before creating a new link.');
+    return {item:rows[0]};
+  }
   let values;
   if (action === 'client-files-status') {
     if (!id || typeof body.active !== 'boolean') throw fail(400, 'Invalid sharing status.');

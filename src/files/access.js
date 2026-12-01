@@ -18,21 +18,22 @@ export function within(folder, item, root) {
 }
 
 // Resolve only the portal identity and capability, without fetching MEGA data.
-export async function resolvePortalAccess({ req, params, store }) {
+export async function resolvePortalAccess({ req, params, store, at = new Date() }) {
+  const live = `expires_at=gt.${encodeURIComponent(at.toISOString())}`;
   const share=params.get('share'),slug=params.get('portal'),access=req.headers['x-files-access'];
   if (share ? !sharePattern.test(share) || slug || access : !validSlug(slug) || !sharePattern.test(access || '')) throw unavailable();
   let link,portal,ancestors=[];
   if (share) {
-    [link]=await store(`client_file_links?token=eq.${share}&enabled=eq.true&select=*&limit=1`);
+    [link]=await store(`client_file_links?token=eq.${share}&enabled=eq.true&${live}&select=*&limit=1`);
     if (!link) throw unavailable();
-    [portal]=await store(`client_file_shares?id=eq.${link.portal_id}&active=eq.true&select=*&limit=1`);
+    [portal]=await store(`client_file_shares?id=eq.${link.portal_id}&active=eq.true&${live}&select=*&limit=1`);
     if (!portal || link.source_version!==portal.source_version) throw unavailable();
     if (link.ancestor_ids.length) {
-      ancestors=await store(`client_file_links?id=in.(${link.ancestor_ids.join(',')})&portal_id=eq.${portal.id}&enabled=eq.true&source_version=eq.${portal.source_version}&select=id,mega_node_id,type`);
+      ancestors=await store(`client_file_links?id=in.(${link.ancestor_ids.join(',')})&portal_id=eq.${portal.id}&enabled=eq.true&source_version=eq.${portal.source_version}&${live}&select=id,mega_node_id,type`);
       if (ancestors.length!==link.ancestor_ids.length || !link.ancestor_ids.every(id=>ancestors.some(item=>item.id===id))) throw unavailable();
     }
   } else {
-    [portal]=await store(`client_file_shares?slug=eq.${slug}&public_token=eq.${access}&active=eq.true&select=*&limit=1`);
+    [portal]=await store(`client_file_shares?slug=eq.${slug}&public_token=eq.${access}&active=eq.true&${live}&select=*&limit=1`);
     if (!portal) throw unavailable();
   }
   return {portal,link,ancestors};

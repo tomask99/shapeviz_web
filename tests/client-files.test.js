@@ -113,10 +113,12 @@ test('removing a portal requires confirmation, owner scope and the current versi
   for(const [options,status] of [[{missing:true},404],[{archived:true},409],[{conflict:true},409]])await assert.rejects(fixture(options).run('client-files-delete',{id,version:2,confirm:'delete'}),{status});
 });
 test('scoped links enforce live ancestry, private portal access, forwarding and revocation through HTTP',async t=>{
-  const portal={id,company_id:company,owner_id:owner,slug:'sofas',public_token:share,active:true,source_version:1,title:'Sofa library',description:'Public description',mega_url:mega};
+  const future='2099-01-01T00:00:00.000Z', past='2000-01-01T00:00:00.000Z';
+  const portal={expires_at:future,id,company_id:company,owner_id:owner,slug:'sofas',public_token:share,active:true,source_version:1,title:'Sofa library',description:'Public description',mega_url:mega};
   const links=[];let tree=indexFolder(root),loaded=0;
   const matches=(row,params)=>[...params].every(([key,value])=>{
     if(value.startsWith('eq.'))return String(row[key])===value.slice(3);
+    if(value.startsWith('gt.'))return row[key]>value.slice(3);
     if(value==='is.null')return row[key]==null;
     if(value.startsWith('in.('))return value.slice(4,-1).split(',').includes(row[key]);
     return true;
@@ -125,7 +127,7 @@ test('scoped links enforce live ancestry, private portal access, forwarding and 
     assert.equal(options.headers.apikey,'secret');const u=new URL(url);
     if(options.method==='POST'){
       const record=JSON.parse(options.body),parent=links.find(item=>item.id===record.parent_id);
-      const row={...record,id:crypto.randomUUID(),enabled:true,ancestor_ids:parent?[...parent.ancestor_ids,parent.id]:[]};links.push(row);return Response.json([row]);
+      const row={...record,expires_at:future,id:crypto.randomUUID(),enabled:true,ancestor_ids:parent?[...parent.ancestor_ids,parent.id]:[]};links.push(row);return Response.json([row]);
     }
     return Response.json((u.pathname.endsWith('/client_file_links')?links:[portal]).filter(row=>matches(row,u.searchParams)));
   },loadFolder:async(_,options)=>{assert.equal(options.fresh,true);loaded++;return tree;}});
@@ -164,7 +166,18 @@ test('scoped links enforce live ancestry, private portal access, forwarding and 
   for(const name of ['Render.svg','Render.html','Render.constructor']){model.name=name;assert.equal((await fetch(exact+'&action=preview')).status,415);}
   model.name=file.name;
   const ownLink=await(await fetch(exact+'&action=share',{method:'POST'})).json();assert.equal(ownLink.url,forwarded.url);
-  parent.enabled=false;const before=loaded;
+  const before=loaded;
+  for(const item of [portal,parent,child]) {
+    item.expires_at=past;
+    assert.equal((await fetch(exact)).status,404);
+    assert.equal(loaded,before);
+    item.expires_at=future;
+  }
+  portal.expires_at=past;
+  assert.equal((await request(endpoint)).status,404);
+  assert.equal(loaded,before);
+  portal.expires_at=future;
+  parent.enabled=false;
   assert.equal((await fetch(exact+'&action=download')).status,404);assert.equal((await fetch(exact+'&action=preview')).status,404);assert.equal((await fetch(scoped)).status,404);assert.equal(loaded,before);
   parent.enabled=true;
   tree.nodes.get('model001').parent='rootroot';

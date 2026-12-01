@@ -39,7 +39,7 @@ export function createFilesHandler({ env = process.env, send = fetch, loadFolder
       if (action==='share') {
         if (link && current.id===root.id) { reply(200,{url:`/files/share/${link.token}`});return; }
         if (link?.ancestor_ids.length>=8) throw fail(422,'Share the existing folder link instead.');
-        const filter=`portal_id=eq.${portal.id}&source_version=eq.${portal.source_version}&mega_node_id=eq.${current.id}&parent_id=${link?'eq.'+link.id:'is.null'}&enabled=eq.true&select=token&limit=1`;
+        const filter=`portal_id=eq.${portal.id}&source_version=eq.${portal.source_version}&mega_node_id=eq.${current.id}&parent_id=${link?'eq.'+link.id:'is.null'}&enabled=eq.true&expires_at=gt.${encodeURIComponent(new Date().toISOString())}&select=token&limit=1`;
         let [existing]=await store(`client_file_links?${filter}`);
         if (!existing) {
           try {

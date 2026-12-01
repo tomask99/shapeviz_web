@@ -24,6 +24,8 @@ import { removeProjectFiles, storageScopes, referencedMedia } from './storage.js
 import {preparePresentation} from './prepare-presentation.js';
 import {fileActions,fileReadActions,handleClientFiles} from '../files/admin.js';
 import {deferPresentationMedia} from '../presentations/deferred-media.js';
+import {signPresentationMedia} from '../presentations/private-media.js';
+import {passwordWasExposed} from './password-security.js';
 
 const fail = (status, message) => Object.assign(new Error(message), {status});
 const fields = 'deck_slug,client,title,status,source_type,template_key,is_template,template_match,parent_slug,slide_count,analytics_enabled,updated_at';
@@ -199,7 +201,15 @@ export function createAdminHandler({env = process.env, send = fetch, templatesRo
       }
       if(action==='me') {const existing=res.getHeader('Set-Cookie')||[];res.setHeader('Set-Cookie',[...(Array.isArray(existing)?existing:[existing]),trackingCookie(true,env)]);reply(200,{email:user.email});return;}
       if(action==='logout') {const logout=call('/auth/v1/logout',{method:'POST',token});if(env.MCP_OAUTH_ENABLED==='true')await logout;else await logout.catch(()=>{});cookies(res,null);reply(200,{ok:true});return;}
-      if(action==='password') {if(typeof body.password!=='string'||body.password.length<12||body.password.length>128) throw fail(400,'Use a password with 12–128 characters.');await call('/auth/v1/user',{method:'PUT',token,body:{password:body.password}});reply(200,{ok:true});return;}
+      if(action==='password') {
+        if(typeof body.password!=='string'||body.password.length<12||body.password.length>128) throw fail(400,'Use a password with 12–128 characters.');
+        let exposed;
+        try { exposed=await passwordWasExposed(body.password,send); }
+        catch { throw fail(503,'The password check is temporarily unavailable. Please try again.'); }
+        if(exposed) throw fail(400,'This password appears in a known data breach. Choose a different password.');
+        await call('/auth/v1/user',{method:'PUT',token,body:{password:body.password}});
+        reply(200,{ok:true});return;
+      }
       if(action==='list') {const projects=await call(`/rest/v1/presentation_projects?select=${fields}&order=updated_at.desc&limit=1000`);reply(200,{projects});return;}
       if(action==='prepare-presentation') {
         try{reply(200,await preparePresentation({body,user,token,call,project,source,saveDeck}));}
@@ -256,7 +266,10 @@ export function createAdminHandler({env = process.env, send = fetch, templatesRo
         if(!modern && !from) throw fail(400,'This older template is missing its original company name.');
         const transformed=transformDeck(originalHtml,modern ? {company,slug,analytics:false,useClientNameApi:true} : {from,company,slug,analytics:false});
         if(!transformed.replacements) throw fail(400,modern ? 'No client-name embed fields were found.' : 'No matching company text was found. Check the original name.');
-        if(action==='preview') reply(200,{...transformed,html:deferPresentationMedia(transformed.html.replace(/<base\b[^>]*>/gi,''))});
+        if(action==='preview') {
+          const html=await signPresentationMedia(transformed.html.replace(/<base\b[^>]*>/gi,''),{env,send});
+          reply(200,{...transformed,html:deferPresentationMedia(html)});
+        }
         else reply(201,await saveDeck({...body,slug,autoSlug:!body.slug,title:text(body.title)||original.title,publish:body.publish!==false,isTemplate:false},transformed.html,original.deck_slug,storageScopes(original).filter(s=>s.bucket==='presentation-media')));
         return;
       }

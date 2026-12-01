@@ -58,6 +58,10 @@ test('old URL and recipient links serve the bundle; revoked links and unpublishe
       assert.deepEqual(JSON.parse(options.body),{p_deck:'milenium',p_hash:recipientHash(token)});
       return Response.json(allowed);
     }
+    if(url.endsWith('/object/sign/presentation-media')){
+      const {paths}=JSON.parse(options.body);
+      return Response.json(paths.map(path=>({path,signedURL:'/object/sign/presentation-media/'+path+'?token=fixture'})));
+    }
     if(url.includes('/storage/')){storageReads++;return new Response(html.replace('Private client deck','Updated remote deck'));}
     throw new Error('Unexpected runtime request');
   }});

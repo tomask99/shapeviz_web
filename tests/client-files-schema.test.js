@@ -92,5 +92,20 @@ test('file sharing migration enforces owner isolation, private sources, immutabl
     await db.exec(`set role authenticated;set request.jwt.claim.sub='11111111-1111-4111-8111-111111111111';insert into public.client_file_shares(company_id,owner_id,request_id,title,slug,mega_url,public_token) values('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',auth.uid(),gen_random_uuid(),'Reconnected','sofas','https://mega.nz/folder/abcdefgh#AAAAAAAAAAAAAAAAAAAAAA',repeat('h',32))`);
     assert.equal((await db.query(`select id from public.client_file_shares where public_token=repeat('a',32)`)).rows.length,0);
     assert.equal((await db.query(`select id from public.client_file_shares where slug='sofas'`)).rows.length,1);
+    await db.exec('reset role');
+    await db.exec(await readFile(new URL('../supabase/migrations/20261201101757_client_link_expiry.sql',import.meta.url),'utf8'));
+    const current=(await db.query("select id,expires_at,source_version from public.client_file_shares where slug='sofas'")).rows[0];
+    assert.ok(Date.parse(current.expires_at)>Date.now());
+    await db.exec(`update public.client_file_shares set expires_at=now()+interval '1 day' where id='${current.id}'`);
+    const newLink=(await db.query(`insert into public.client_file_links(portal_id,company_id,owner_id,mega_node_id,type,name,token,source_version) values('${current.id}','aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','11111111-1111-4111-8111-111111111111','folder01','folder','Models',repeat('i',32),${current.source_version}) returning id,expires_at`)).rows[0];
+    assert.ok(Date.parse(newLink.expires_at) < Date.now()+2*86400000);
+    await db.exec(`update public.client_file_links set expires_at=now()-interval '1 second' where id='${newLink.id}'`);
+    await db.exec(`insert into public.client_file_links(portal_id,company_id,owner_id,mega_node_id,type,name,token,source_version) values('${current.id}','aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','11111111-1111-4111-8111-111111111111','folder01','folder','Models',repeat('j',32),${current.source_version})`);
+    assert.equal((await db.query(`select enabled from public.client_file_links where id='${newLink.id}'`)).rows[0].enabled,false);
+    await db.exec(`update public.client_file_shares set public_token=repeat('k',32) where id='${current.id}'`);
+    const rotated=(await db.query(`select public_token,expires_at,source_version from public.client_file_shares where id='${current.id}'`)).rows[0];
+    assert.equal(rotated.source_version,current.source_version+1);
+    assert.equal(rotated.public_token,'k'.repeat(32));
+    assert.ok(Date.parse(rotated.expires_at)>Date.now()+29*86400000);
   } finally { await db.close(); }
 });
