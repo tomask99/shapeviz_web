@@ -66,7 +66,7 @@ export const visualizationService = {
       ['Vizuály pre kampane', 'Produktové kompozície vo virtuálnych setoch na mieru. Prostredie, rekvizity a osvetlenie pripravujem podľa produktu, referencií značky a požadovaných formátov.'],
     ],
     stories: [
-      {id:'furniture-interiors', label:'Milenium / interiérová vizualizácia', title:'Nábytok v interiéri', text:'Obývacia izba a kuchyňa zachytávajú dva pohľady na rovnaký priestor. V obývačke je hlavným predmetom sedačka; druhý záber sa sústreďuje na kamenný ostrov, kuchynskú zostavu a nadväzujúcu jedáleň. Materiály a osvetlenie sú konzistentné v oboch pohľadoch.', figures:[
+      {id:'furniture-interiors', label:'Milenium / interiérová vizualizácia', title:'Nábytok v interiéri', text:'Obývacia izba a kuchyňa zachytávajú dva pohľady na rovnaký priestor. V obývačke je hlavným predmetom sedačka; druhý záber sa sústreďuje na kamenný ostrov, kuchynskú zostavu a nadväzujúcu jedáleň. Materiály a osvetlenie sú konzistentné v oboch pohľadoch.', link:{href:'/sk/sluzby/3d-vizualizacie-interierov',label:'3D vizualizácie interiérov'}, figures:[
         figure(images.living,'Obývacia izba / nábytok a kompozícia','Render interiéru so svetlou modulárnou sedačkou, kamenným stolíkom, závesnými svietidlami a kuchyňou v pozadí'),
         figure(images.interior,'Kuchyňa / materiály a osvetlenie','Render kamenného kuchynského ostrova s barovými stoličkami a jedálňou so zelenou stenou'),
       ]},

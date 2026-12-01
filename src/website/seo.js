@@ -8,8 +8,9 @@ export function seoMarkup({locale, shop, title, description, services = [], serv
   const suffix = shop ? '/shop' : '';
   const pagePath = lang => service ? servicePath(service, lang) : `/${lang}${suffix}`;
   const canonical = SITE_ORIGIN + pagePath(locale);
-  const image = SITE_ORIGIN + (service?.image.src || '/media/milenium-interior-1440.webp');
-  const width = service?.image.width || 1440, height = service?.image.height || 960;
+  const serviceImage = service?.[locale].image || service?.image;
+  const image = SITE_ORIGIN + (serviceImage?.src || '/media/milenium-interior-1440.webp');
+  const width = serviceImage?.width || 1440, height = serviceImage?.height || 960;
   const imageAlt = service ? service[locale].imageAlt : locale === 'sk' ? 'Vizualizácia interiéru s nábytkom Milenium od Shapeviz' : 'Milenium furniture interior visualization by Shapeviz';
   const metadata = `<link rel="canonical" href="${canonical}">
 <link rel="alternate" hreflang="sk" href="${SITE_ORIGIN}${pagePath('sk')}">
@@ -46,10 +47,10 @@ ${shop ? '' : '<meta name="robots" content="index, follow, max-image-preview:lar
 }
 
 export function sitemapXml() {
-  const pages = [{sk:'/sk',en:'/en',default:'/',image:'/media/milenium-interior-1440.webp'}, ...allServices.map(service=>({sk:servicePath(service,'sk'),en:servicePath(service,'en'),default:servicePath(service,'en'),image:service.image.src}))];
+  const pages = [{sk:'/sk',en:'/en',default:'/',image:'/media/milenium-interior-1440.webp'}, ...allServices.map(service=>({sk:servicePath(service,'sk'),en:servicePath(service,'en'),default:servicePath(service,'en'),image:{sk:(service.sk.image || service.image).src,en:(service.en.image || service.image).src}}))];
   const entries = pages.flatMap(page => ['sk','en'].map(locale => {
     const alternatives = ['sk','en','x-default'].map(lang=>`<xhtml:link rel="alternate" hreflang="${lang}" href="${SITE_ORIGIN}${page[lang==='x-default'?'default':lang]}"/>`).join('');
-    return `  <url><loc>${SITE_ORIGIN}${page[locale]}</loc>${alternatives}<image:image><image:loc>${SITE_ORIGIN}${page.image}</image:loc></image:image></url>`;
+    return `  <url><loc>${SITE_ORIGIN}${page[locale]}</loc>${alternatives}<image:image><image:loc>${SITE_ORIGIN}${page.image[locale] || page.image}</image:loc></image:image></url>`;
   }));
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n<url><loc>${SITE_ORIGIN}/articles</loc></url>\n${entries.join('\n')}\n</urlset>\n`;
 }

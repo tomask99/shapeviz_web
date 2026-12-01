@@ -1,5 +1,5 @@
-const media = (folder, name, width, height) => ({
-  src: `/media/${folder}/${name}-1920.webp`,
+const media = (folder, name, width, height, fullSize = 1920) => ({
+  src: `/media/${folder}/${name}-${fullSize}.webp`,
   small: `/media/${folder}/${name}-720.webp`,
   smallWidth: 720,
   width,
@@ -11,6 +11,13 @@ const living = media('visualization', 'living-room', 1920, 2133);
 const kitchen = media('visualization', 'kitchen-interior', 1920, 2133);
 const elixir = media('visualization', 'hevi-elixir', 1400, 2000);
 const magnesium = media('visualization', 'hevi-magnesium', 1400, 2000);
+const studioSofa = {
+  src:'/media/articles/product-studio.webp', small:'/media/articles/product-studio-small.webp',
+  smallWidth:800, width:1600, height:1195,
+};
+const chairVariants = media('modeling', 'swan-chair-variants', 1500, 1500, 1500);
+const chairSide = media('modeling', 'swan-chair-side', 1500, 1500, 1500);
+const chairWireframe = media('modeling', 'swan-chair-wireframe', 1500, 1500, 1500);
 const bedroom = media('modeling', 'bed-interior', 1920, 2133);
 
 const photo = (image, caption) => ({image, caption, alt:caption});
@@ -31,7 +38,18 @@ export const specialistServices = [
         ['Kuchyne a skriňové zostavy','Pri skrinkách a pracovných doskách vychádzam z rozmerov a členenia zostavy. Úchytky, spotrebiče a kovania pripravím v rozsahu potrebnom pre záber.'],
         ['Model pripravený na ďalšie použitie','Geometriu, UV mapovanie, materiály a formát odovzdania nastavím podľa vášho softvéru a toho, či model pôjde do vizualizácie, katalógu alebo animácie.'],
       ],
-      stories:[{id:'topologia-calunenia',label:'Ukážka 3D modelu',title:'Topológia čalúnenia v detaile',text:'Drôtený náhľad ukazuje, ako sieť kopíruje prešívané čalúnenie. Tvar záhybov je súčasťou samotnej geometrie a ostáva čitateľný pri zmene svetla aj pri záberoch zblízka.',layout:'wide',figures:[photo(furnitureMesh,'Drôtený 3D model gombíkového prešívania a záhybov látky')]}],
+      stories:[
+        {
+          id:'model-calunenej-stolicky',label:'Modelovanie čalúnenia',title:'Vysoká čalúnená stolička v dvoch variantoch',
+          text:'Na drôtenom modeli vidno sieť prešívaného operadla a sedadla. Bočný pohľad ukazuje plynulý prechod operadla do sedadla. Hotové rendery ukazujú spoločný tvar stoličky s podrúčkami aj bez nich.',
+          layout:'triptych',
+          figures:[
+            photo(chairWireframe,'Drôtený model stoličky s prešívaným sedadlom, operadlom a podrúčkami'),
+            photo(chairSide,'Bočný profil čalúnenej stoličky bez podrúčok'),
+            photo(chairVariants,'Hotové rendery stoličiek s podrúčkami aj bez nich'),
+          ],
+        },
+        {id:'topologia-calunenia',label:'Ukážka 3D modelu',title:'Topológia čalúnenia v detaile',text:'Drôtený náhľad ukazuje, ako sieť kopíruje prešívané čalúnenie. Tvar záhybov je súčasťou samotnej geometrie a ostáva čitateľný pri zmene svetla aj pri záberoch zblízka.',layout:'wide',figures:[photo(furnitureMesh,'Drôtený 3D model gombíkového prešívania a záhybov látky')]}],
       process:[
         ['Referencie a rozmery','Z fotografií a výkresov určím tvar, mierku, členenie dielov a potrebnú úroveň detailu.'],
         ['Náhľad geometrie','Pred prípravou finálnych materiálov odsúhlasíme proporcie, švy a dôležité výrobné detaily.'],
@@ -56,7 +74,18 @@ export const specialistServices = [
         ['Fitted furniture and cabinetry','I follow the measured layout for cabinets, worktops and built-ins. Handles, fittings and appliances are detailed to suit the planned views.'],
         ['Geometry and material handoff','I agree on the target software and intended use before preparing the mesh, UVs, textures and file format.'],
       ],
-      stories:[{id:'upholstery-topology',label:'Modeling example',title:'How the mesh follows upholstery',text:'The wireframe shows geometry around the buttons and folds. Building those forms into the mesh preserves their shape across different lighting setups and close-up camera angles.',layout:'wide',figures:[photo(furnitureMesh,'Wireframe detail of button tufting and upholstery folds')]}],
+      stories:[
+        {
+          id:'upholstered-chair-model',label:'Upholstery modeling',title:'A high-backed upholstered chair in two configurations',
+          text:'The wireframe shows the mesh across the quilted backrest and seat. The side view shows the curve where the backrest meets the seat. The finished renders show the shared silhouette with and without armrests.',
+          layout:'triptych',
+          figures:[
+            photo(chairWireframe,'Wireframe of a chair with a quilted backrest and seat, and curved armrests'),
+            photo(chairSide,'Side profile of the upholstered chair without armrests'),
+            photo(chairVariants,'Finished renders of the chair with and without armrests'),
+          ],
+        },
+        {id:'upholstery-topology',label:'Modeling example',title:'How the mesh follows upholstery',text:'The wireframe shows geometry around the buttons and folds. Building those forms into the mesh preserves their shape across different lighting setups and close-up camera angles.',layout:'wide',figures:[photo(furnitureMesh,'Wireframe detail of button tufting and upholstery folds')]}],
       process:[['Reference review','I check the dimensions, photographs and required product variants.'],['Geometry preview','We review proportions and construction details before final material work.'],['Handoff','I package the model and agreed textures for your target workflow.']],
       brief:'Send dimensioned drawings or measured photographs from several angles. Include close-ups of seams and materials, the number of variants and the software you plan to use.',
       questions:[
@@ -80,9 +109,17 @@ export const specialistServices = [
         ['Materiály a osvetlenie','Podlahy, textílie a povrchy pripravím podľa vzoriek alebo referencií. Denné a umelé osvetlenie môžu ukázať, ako sa atmosféra mení počas dňa.'],
         ['Detaily a varianty','Pripravím bližšie zábery nábytku alebo materiálu a dohodnuté varianty povrchov. Formát prispôsobím prezentácii, webu alebo tlači.'],
       ],
-      stories:[{id:'kuchyna-milenium',label:'Milenium',title:'Obývačka a kuchyňa v jednej scéne',text:'Oba pohľady používajú rovnaké materiály a osvetlenie. V kuchynskom zábere preberá hlavnú úlohu kamenný ostrovček a vidno, ako kuchyňa nadväzuje na jedáleň.',layout:'wide',figures:[photo(kitchen,'Interiérová vizualizácia kuchyne s kamenným ostrovčekom a priľahlou jedálňou')]}],
+      stories:[{
+        id:'kuchyna-milenium',label:'Milenium',title:'Obývačka a kuchyňa v jednej scéne',
+        text:'Pri vizualizácii Milenium som pripravil dva pohľady na jeden otvorený priestor. Kamera v obývačke zvýrazňuje modulárnu sedačku a zároveň ukazuje kuchyňu v pozadí. Druhý záber sa sústreďuje na kamenný ostrovček a ukazuje, ako kuchyňa nadväzuje na jedáleň. V oboch pohľadoch som zachoval rovnaké materiály a osvetlenie, aby pri spoločnej prezentácii pôsobili ako jeden celok.',
+        figures:[
+          photo(living,'Obývačka s modulárnou sedačkou a priehľadom do kuchyne'),
+          photo(kitchen,'Kuchyňa s kamenným ostrovčekom a nadväzujúcou jedálňou'),
+        ],
+      }],
       process:[['Podklady a zábery','Prejdeme pôdorys, výšky, materiály a pohľady, ktoré má projekt ukázať.'],['Náhľad priestoru','Pripravím scénu a pracovné rendery na odsúhlasenie kamery, zariadenia a osvetlenia.'],['Finálne rendery','Po zapracovaní spätnej väzby vyrenderujem schválené zábery v dohodnutom rozlíšení.']],
-      brief:'Priložte pôdorys s rozmermi, výšku miestnosti, pohľady alebo existujúci 3D model. Pomôžu vzorky materiálov, referencie vybavenia a zoznam požadovaných záberov.',
+      brief:'Pre nacenenie uveďte počet miestností, požadované pohľady a termín. Ak máte pôdorys s rozmermi, 3D model alebo referencie k zariadeniu, vložte do správy odkaz na súbory.',
+      briefCta:'Požiadať o nacenenie vizualizácie',
       questions:[
         ['Dá sa spraviť vizualizácia podľa pôdorysu?','Áno. Na presnú geometriu potrebujem rozmery a výšky. Ak už existuje návrh zariadenia, priložte ho spolu s referenciami materiálov.'],
         ['Čo ovplyvní cenu interiérového renderingu?','Najmä stav podkladov, počet miestností a pohľadov, množstvo nábytku na mieru a počet materiálových či svetelných variantov.'],
@@ -134,24 +171,44 @@ export const specialistServices = [
       ],
     },
     en:{
-      slug:'product-3d-rendering', name:'Product 3D rendering',
-      title:'Product 3D Rendering and CGI Packshots | SHAPEVIZ',
-      description:'Photorealistic CGI product renders for e-commerce, catalogues and advertising. Studio packshots, detail views and product variants from a shared 3D asset.',
-      intro:'I create CGI product imagery for e-commerce, catalogues and campaigns. From a supplied model or measured photographs, I build studio packshots, close-ups and custom campaign sets with lighting and framing suited to the intended placement.',
-      imageAlt:'CGI render of a Hevi Natural Sleep Elixir jar and capsules in a moss-covered set',
-      caption:'Hevi / Natural Sleep Elixir campaign render',
+      slug:'product-3d-rendering', name:'3D Packshot Rendering for E-commerce',
+      title:'3D Packshot Rendering for E-commerce | SHAPEVIZ',
+      description:'CGI packshots for online stores and catalogues. Get consistent product angles, fabric or packaging variants, and close-ups on white or transparent backgrounds.',
+      intro:'I create photorealistic CGI packshots for online stores and catalogues. From a 3D model or product photos with dimensions, I prepare a main listing image, additional angles and close-ups. An approved scene lets me keep framing and lighting consistent across colours, finishes and packaging variants.',
+      image:studioSofa,
+      imageAlt:'Studio render of a terracotta corner sofa on a neutral background',
+      caption:'Milenium / studio packshot of a modular sofa',
       scopeTitle:'Product imagery for listings and campaigns',
       deliverables:[
         ['Studio packshots','Set up repeatable camera angles and lighting across a product range for images on plain or transparent backgrounds.'],
         ['Material and packaging variants','Reuse approved geometry to show different colours, finishes or labels and create detail crops for important features.'],
         ['Campaign sets','Build a scene around the product using props, surfaces and lighting tailored to its brand and intended format.'],
       ],
-      stories:[{id:'hevi-product-campaign',label:'Hevi / product CGI',title:'A consistent concept across two product sets',text:'Natural Sleep Elixir uses moss and green tones. Deep Sleep Magnesium+ uses pale rocks to frame its purple packaging. The floating jar, lid and capsules connect the two compositions.',layout:'wide',figures:[photo(magnesium,'Hevi Deep Sleep Magnesium+ product render framed by pale rocks')]}],
+      stories:[
+        {
+          id:'studio-packshot-example',label:'Studio CGI',title:'Chair variants and a side view for a product listing',
+          text:'The comparison shows the upholstered chair with and without armrests on a white background. A separate side view shows the depth of the seat and the curve of the high backrest. Together, the two images show shoppers the available configurations and the shape.',
+          figures:[
+            photo(chairVariants,'White-background packshot of the chair with and without armrests'),
+            photo(chairSide,'Side-view packshot showing the curve of the backrest and seat'),
+          ],
+        },
+        {
+          id:'hevi-product-campaign',label:'Hevi / campaign CGI',title:'Two packaging designs in a coordinated campaign',
+          text:'Natural Sleep Elixir uses moss and green tones. Deep Sleep Magnesium+ uses pale rocks to frame its purple packaging. The floating jar, lid and capsules connect the two compositions.',
+          figures:[
+            photo(elixir,'Hevi Natural Sleep Elixir campaign render in a moss-covered set'),
+            photo(magnesium,'Hevi Deep Sleep Magnesium+ campaign render framed by pale rocks'),
+          ],
+        },
+      ],
       process:[['Product references','I check the model, finishes and packaging artwork.'],['Composition preview','We review the product look, lighting and camera position before rendering.'],['Final delivery','I export the approved versions for product pages, catalogues and campaign formats.']],
-      brief:'Share product dimensions or a 3D model, packaging artwork, finish references, shot count and required formats. Include the channels where the imagery will appear.',
+      brief:'For a quote, list the products, variants and views you need, along with target dimensions, background and deadline. Include links to any product photographs, 3D files, finish references and packaging artwork.',
+      briefCta:'Request a packshot quote',
       questions:[
         ['Can you render a product before it is manufactured?','Yes, when reliable dimensions, drawings, finish references and packaging artwork are available.'],
         ['Can the final image use a transparent background?','Yes, for suitable studio views. Let me know the intended layout so we can agree on the format, dimensions and shadows.'],
+        ['Can you match the framing across a range of products?','Yes. We agree on the camera angles, lighting and crop for a reference product first, then use that setup for the rest of the range.'],
       ],
     },
   },
