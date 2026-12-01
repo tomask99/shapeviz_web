@@ -1,3 +1,5 @@
+const studioAngles = {"src":"/media/gallery/studio_03-1920.webp","small":"/media/gallery/studio_03-640.webp","width":1920,"height":1129,"smallWidth":640};
+const chairCloseup = {"src":"/media/gallery/detail_02-1664.webp","small":"/media/gallery/detail_02-640.webp","width":1664,"height":2224,"smallWidth":640};
 const asset = (name, width, height) => ({src: `/media/visualization/${name}-1920.webp`, small: `/media/visualization/${name}-720.webp`, smallWidth: 720, width, height});
 const images = {
   studio: asset('sofa-studio',1920,960),
@@ -38,6 +40,17 @@ export const visualizationService = {
         figure(images.ceramics,'Ceramics / material detail','Close-up of stacked ceramic bowls on a kitchen shelf with a textured brown glaze and shallow depth of field'),
         figure(images.cat,'Kitchen / lifestyle detail','A ginger and white cat sleeping in an open kitchen drawer above glass storage jars'),
       ]},
+      {
+        id: "studio-product-renders",
+        label: "Studio CGI",
+        title: "Full product views and close-ups",
+        text: "Studio renders can show several configurations in the same frame. A closer view lets the fabric weave and seams read clearly.",
+        layout: "details",
+        figures: [
+          figure(studioAngles, "Modular sofa / studio configurations", "Two light modular sofa configurations on a white studio background"),
+          figure(chairCloseup, "Upholstered chair / fabric detail", "Close-up of the seat and curved upholstered arm of a green chair"),
+        ],
+      },
       {id:'product-campaigns', label:'Hevi / product CGI', title:'Product campaign renders', text:'Two products from the same range in separate virtual sets. Natural Sleep Elixir uses moss, vegetation and green tones; Deep Sleep Magnesium+ uses pale rock formations and purple packaging. Both compositions use a floating jar, lid and capsules.', figures:[
         figure(images.elixir,'Hevi / Natural Sleep Elixir','CGI render of a glass Hevi Natural Sleep Elixir jar with green packaging and floating capsules in a moss-covered environment'),
         figure(images.magnesium,'Hevi / Deep Sleep Magnesium+','CGI render of a glass Hevi Deep Sleep Magnesium+ jar with purple packaging and floating capsules between pale rocks'),
@@ -79,6 +92,17 @@ export const visualizationService = {
         figure(images.ceramics,'Keramika / detail materiálu','Detail keramických misiek na kuchynskej polici s hnedou štruktúrovanou glazúrou a malou hĺbkou ostrosti'),
         figure(images.cat,'Kuchyňa / lifestyle detail','Ryšavobiela mačka spiaca v otvorenej kuchynskej zásuvke nad sklenenými dózami'),
       ]},
+      {
+        id: "studiove-rendery-produktov",
+        label: "Štúdiové CGI",
+        title: "Celkový pohľad a detail produktu",
+        text: "Štúdiový render ukáže viaceré konfigurácie vedľa seba. Bližší záber zvýrazní štruktúru látky a švy.",
+        layout: "details",
+        figures: [
+          figure(studioAngles, "Modulárna sedačka / štúdiové konfigurácie", "Dve konfigurácie svetlej modulárnej sedačky na bielom štúdiovom pozadí"),
+          figure(chairCloseup, "Čalúnená stolička / detail látky", "Detail sedadla a oblej čalúnenej podrúčky zelenej stoličky"),
+        ],
+      },
       {id:'product-campaigns', label:'Hevi / produktové CGI', title:'Produktové vizuály pre kampane', text:'Dva produkty z jednej kolekcie v samostatných virtuálnych setoch. Natural Sleep Elixir pracuje s machom, vegetáciou a zelenými tónmi; Deep Sleep Magnesium+ so svetlými skalami a fialovým obalom. Obe kompozície využívajú levitujúcu dózu, viečko a kapsuly.', figures:[
         figure(images.elixir,'Hevi / Natural Sleep Elixir','CGI render sklenenej dózy Hevi Natural Sleep Elixir so zeleným obalom a levitujúcimi kapsulami v machovom prostredí'),
         figure(images.magnesium,'Hevi / Deep Sleep Magnesium+','CGI render sklenenej dózy Hevi Deep Sleep Magnesium+ s fialovým obalom a levitujúcimi kapsulami medzi svetlými skalami'),

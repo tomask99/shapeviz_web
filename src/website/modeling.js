@@ -1,3 +1,5 @@
+const stationRender = {"src":"/media/portfolio/mcm-station.webp","small":"/media/portfolio/mcm-station-small.webp","width":1225,"height":721,"smallWidth":640};
+const sofaStudioRender = {"src":"/media/articles/product-studio.webp","small":"/media/articles/product-studio-small.webp","width":1600,"height":1195,"smallWidth":800};
 const asset = (name, width, height) => ({src: `/media/modeling/${name}-1920.webp`, small: `/media/modeling/${name}-720.webp`, smallWidth: 720, width, height});
 const images = {
   bag: asset('pucci-wireframe',1200,1200), detail: asset('pucci-detail',1200,1200),
@@ -41,6 +43,16 @@ export const modelingService = {
       {id:'hard-surface', label:'Hard surface', title:'Products, props & environments', text:'I model furniture, products and props for VFX shots, as well as complete environments and the props within them. For MCM, I created an entire train station. I also have experience in detailed modeling of jewelry, perfume bottles and other products for product visualization. The kitchen below is an example of cabinetry modeling for an interior scene.', layout:'wide', figures:[
         figure(images.kitchen,'Kitchen / cabinetry & island','3D model of a kitchen with tall cabinetry, an island, worktops, sinks and taps'),
       ]},
+      {
+        id: "rendered-previews",
+        label: "Finished renders",
+        title: "From model to final shot",
+        text: "The Milenium sofa is shown in a neutral studio setup. For MCM, the train station render brings together architecture, props and lighting in a complete 3D environment.",
+        figures: [
+          figure(sofaStudioRender, "Milenium / studio preview of the modular sofa", "Terracotta modular sofa rendered on a neutral studio background"),
+          figure(stationRender, "MCM Worldwide / rendered train station", "Rendered railway platform with a locomotive, passengers and warm station lighting"),
+        ],
+      },
       {id:'cgi', label:'Rendering & animation', title:'CGI visualization', text:'I use the finished models in virtual sets for product renders, interior visualizations and animation. Scene production includes materials, lighting and camera setup. This bedroom is an example of a final interior render.', layout:'final', figures:[
         figure(images.interior,'Milenium / finished interior visualization','Finished bedroom render with a red upholstered bed, matching bench, textiles and soft daylight'),
       ]},
@@ -85,6 +97,16 @@ export const modelingService = {
       {id:'hard-surface', label:'Hard surface', title:'Produkty, props a environmenty', text:'Modelujem nábytok, produkty aj props pre VFX zábery. Tvorím tiež celé environmenty a rekvizity do nich. Pre MCM som napríklad vytvoril celú vlakovú stanicu. Mám skúsenosti aj s detailným modelovaním šperkov, flakónov parfumov a ďalších produktov pre produktové vizualizácie. Kuchyňa nižšie je ukážkou modelovania nábytkovej zostavy do interiérovej scény.', layout:'wide', figures:[
         figure(images.kitchen,'Kuchyňa / nábytková zostava a ostrov','3D model kuchyne s vysokými skrinkami, ostrovom, pracovnými doskami, drezmi a batériami'),
       ]},
+      {
+        id: "hotove-rendery",
+        label: "Hotové rendery",
+        title: "Od modelu k hotovému záberu",
+        text: "Sedačku Milenium ukazuje štúdiový render na neutrálnom pozadí. Render stanice pre MCM spája architektúru, rekvizity a svetlo v kompletnom 3D prostredí.",
+        figures: [
+          figure(sofaStudioRender, "Milenium / štúdiový náhľad modulárnej sedačky", "Terakotová modulárna sedačka vyrenderovaná na neutrálnom štúdiovom pozadí"),
+          figure(stationRender, "MCM Worldwide / render vlakovej stanice", "Render nástupišťa s lokomotívou, cestujúcimi a teplým osvetlením stanice"),
+        ],
+      },
       {id:'cgi', label:'Rendering a animácia', title:'CGI vizualizácia', text:'Hotové modely používam vo virtuálnych setoch pre produktové rendery, interiérové vizualizácie a animácie. Príprava scény zahŕňa materiály, osvetlenie a nastavenie kamery. Táto spálňa je ukážkou finálneho interiérového renderu.', layout:'final', figures:[
         figure(images.interior,'Milenium / finálna vizualizácia interiéru','Hotový render spálne s červenou čalúnenou posteľou, lavicou, textíliami a mäkkým denným svetlom'),
       ]},

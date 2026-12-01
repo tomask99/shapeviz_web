@@ -1,3 +1,7 @@
+const siteHome = {"src":"/media/websites/shapeviz-home-1440.webp","small":"/media/websites/shapeviz-home-720.webp","width":1440,"height":900,"smallWidth":720};
+const sitePortfolio = {"src":"/media/websites/shapeviz-portfolio-1440.webp","small":"/media/websites/shapeviz-portfolio-720.webp","width":1440,"height":900,"smallWidth":720};
+const figure = (image, caption, alt) => ({image, caption, alt});
+
 export const websitesService = {
   id: 'websites',
   image: {src: '/media/shapeviz-logo.webp', width: 360, height: 75},
@@ -20,6 +24,18 @@ export const websitesService = {
       ['Chatbots and assistants', 'I build chatbots for websites and internal use, such as answering questions about services, helping visitors navigate or finding information in company documents. We agree on the knowledge sources, access rules and when the assistant should hand over to a person.'],
       ['Productivity applications', 'I create tools for task management, time tracking, reporting, approvals and recurring work. The functions are based on a specific workflow, with the goal of reducing manual steps and keeping information in one place.'],
       ['Custom business applications', 'I develop client portals, project management tools and other applications based on your brief. Where the existing systems support it, I can connect the application to your data and services so the team does not have to enter the same information repeatedly.'],
+    ],
+    stories: [
+      {
+        id: "website-examples",
+        label: "Website examples",
+        title: "Business website and portfolio",
+        text: "The Shapeviz homepage introduces the studio and its services. The portfolio gives projects their own space with large previews.",
+        figures: [
+          figure(siteHome, "Shapeviz / studio homepage", "Shapeviz homepage with a large wordmark over a dark interior image"),
+          figure(sitePortfolio, "Shapeviz / portfolio website", "Portfolio homepage with a large train station render"),
+        ],
+      },
     ],
     process: [
       ['Your brief and current workflow', 'We discuss who will use the website or application, what they need to do and which existing tools or data it should work with. Together we define priorities and the scope of the first version.'],
@@ -55,6 +71,18 @@ export const websitesService = {
       ['Chatboty a asistenti', 'Tvorím chatboty pre web aj interné použitie: na otázky o službách, orientáciu návštevníkov alebo vyhľadávanie informácií vo firemných dokumentoch. Dohodneme zdroje informácií, pravidlá prístupu aj situácie, v ktorých má asistent odovzdať otázku človeku.'],
       ['Aplikácie pre produktivitu', 'Pripravím nástroje na správu úloh, evidenciu času, reporting, schvaľovanie či opakujúce sa činnosti. Funkcie vychádzajú z konkrétneho pracovného postupu s cieľom obmedziť ručné kroky a sústrediť informácie na jedno miesto.'],
       ['Firemné aplikácie na mieru', 'Vyvíjam klientské portály, nástroje na riadenie projektov a ďalšie aplikácie podľa zadania klienta. Ak to existujúce systémy umožňujú, aplikáciu prepojím s vašimi dátami a službami, aby tím nemusel zadávať rovnaké informácie opakovane.'],
+    ],
+    stories: [
+      {
+        id: "ukazky-webov",
+        label: "Ukážky webov",
+        title: "Firemný web a portfólio",
+        text: "Úvodná stránka Shapeviz predstavuje štúdio a jeho služby. V portfóliu majú jednotlivé projekty priestor na veľké obrazové ukážky.",
+        figures: [
+          figure(siteHome, "Shapeviz / úvodná stránka štúdia", "Úvodná stránka Shapeviz s veľkým logom na tmavom zábere interiéru"),
+          figure(sitePortfolio, "Shapeviz / webové portfólio", "Úvodná stránka portfólia s veľkým renderom vlakovej stanice"),
+        ],
+      },
     ],
     process: [
       ['Zadanie a váš pracovný postup', 'Prejdeme si, kto bude web alebo aplikáciu používať, čo v nej potrebuje robiť a s akými nástrojmi či dátami má pracovať. Spoločne určíme priority a rozsah prvej verzie.'],

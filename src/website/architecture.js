@@ -1,3 +1,5 @@
+const balconyDetail = {"src":"/media/architecture/apartments-balconies-1280.webp","small":"/media/architecture/apartments-balconies-720.webp","width":1280,"height":800,"smallWidth":720};
+const interiorRender = {"src":"/media/milenium-interior-1440.webp","small":"/media/milenium-interior-720.webp","width":1440,"height":960,"smallWidth":720};
 const asset = (name, width, height) => ({src: `/media/architecture/${name}-1920.webp`, small: `/media/architecture/${name}-720.webp`, smallWidth: 720, width, height});
 const images = {
   apartments: asset('apartments-overview',1920,1005), entrance: asset('apartments-entrance',1920,1920),
@@ -25,7 +27,7 @@ export const architectureService = {
     ],
     stories: [
       {id:'apartment-complex',label:'Apartment complex / exterior CGI',title:'Facades and exterior spaces',text:'Stone cladding, timber screens and glass balconies define the facade. Closer views show the entrance, terraces and planting, complementing the overall view of the development.',layout:'facade-details',figures:[
-        figure(images.entrance,'Apartment complex / balcony detail','Detail of the stone facade, timber screens and glazed balconies'),
+        figure(balconyDetail,'Apartment complex / balcony detail','Detail of the stone facade, timber screens and glazed balconies'),
         figure(images.entrance,'Apartment complex / entrance and landscaping','Stone apartment facade with timber balcony screens, planted terraces and an exterior staircase'),
       ]},
       {id:'brick-villa',label:'Brick villa / exterior CGI',title:'Curved brick architecture',text:'A series of views of the same building: the approach, overall form, curved facade and sheltered courtyard. Consistent materials and soft light connect the images while each camera angle shows a different part of the architecture.',figures:[
@@ -42,6 +44,16 @@ export const architectureService = {
         figure(images.forest,'Forest house / front elevation','Glazed front of a modern house with a long balcony, warm interior lighting and a dog resting on the lawn'),
         figure(images.side,'Forest house / terrace and glazing','Oblique exterior view of a forest house with glass balcony balustrades and illuminated living spaces'),
       ]},
+      {
+        id: "architectural-interior",
+        label: "Interior CGI",
+        title: "Daylight and interior finishes",
+        text: "This interior render shows how daylight from tall windows falls across the seating, plaster walls and timber floor.",
+        layout: "wide",
+        figures: [
+          figure(interiorRender, "Milenium / interior in natural light", "Interior visualization with tall windows, timber flooring and a terracotta sofa"),
+        ],
+      },
     ],
     process: [['Technical documentation', 'I review the current drawings or existing model, clarify any missing dimensions and agree on the required views and material references.'],['3D model and preview renders', 'I prepare the supplied model or build it from the drawings, then send previews to review the architecture, camera positions, materials and lighting.'],['Final rendering', 'After incorporating feedback, I render the approved views, complete post-production and deliver the agreed image sizes and formats.']],
     brief: 'Send the current floor plans, sections, elevations and relevant construction details, or an existing 3D model, including an Archicad model. Add material references, site information, the required views and the intended use of the visualizations.',
@@ -67,7 +79,7 @@ export const architectureService = {
     ],
     stories: [
       {id:'apartment-complex',label:'Bytový komplex / exteriérové CGI',title:'Fasády a exteriérové priestory',text:'Kamenný obklad, drevené lamely a presklené balkóny určujú charakter fasády. Bližšie pohľady ukazujú vstup, terasy a výsadbu a dopĺňajú celkový pohľad na komplex.',layout:'facade-details',figures:[
-        figure(images.entrance,'Bytový komplex / detail balkónov','Detail kamennej fasády, drevených lamiel a presklených balkónov'),
+        figure(balconyDetail,'Bytový komplex / detail balkónov','Detail kamennej fasády, drevených lamiel a presklených balkónov'),
         figure(images.entrance,'Bytový komplex / vstup a okolie','Kamenná fasáda bytového domu s drevenými lamelami, vysadenými terasami a vonkajším schodiskom'),
       ]},
       {id:'brick-villa',label:'Tehlová vila / exteriérové CGI',title:'Architektúra s oblými fasádami',text:'Séria pohľadov na rovnakú stavbu: prístup, celková hmota, oblá fasáda a kryté átrium. Jednotné materiály a mäkké svetlo prepájajú zábery, pričom každý uhol kamery predstavuje inú časť architektúry.',figures:[
@@ -84,6 +96,16 @@ export const architectureService = {
         figure(images.forest,'Dom v lese / čelný pohľad','Presklená fasáda moderného domu s dlhým balkónom, teplým interiérovým osvetlením a psom odpočívajúcim na trávniku'),
         figure(images.side,'Dom v lese / terasa a presklenie','Bočný pohľad na dom v lese so skleneným zábradlím balkóna a osvetlenými obytnými priestormi'),
       ]},
+      {
+        id: "architektonicky-interier",
+        label: "Interiérové CGI",
+        title: "Denné svetlo a povrchy",
+        text: "Interiérový render ukazuje, ako svetlo z vysokých okien dopadá na sedačku, omietku a drevenú podlahu.",
+        layout: "wide",
+        figures: [
+          figure(interiorRender, "Milenium / interiér v prirodzenom svetle", "Vizualizácia interiéru s vysokými oknami, drevenou podlahou a terakotovou sedačkou"),
+        ],
+      },
     ],
     process: [['Technické podklady', 'Prejdem aktuálne výkresy alebo existujúci model, upresním chýbajúce rozmery a dohodneme požadované pohľady aj materiálové referencie.'],['3D model a náhľady', 'Upravím dodaný model alebo ho vytvorím podľa výkresov. Pošlem náhľady na kontrolu architektúry, kamier, materiálov a osvetlenia.'],['Finálny rendering', 'Po zapracovaní pripomienok vyrenderujem schválené pohľady, dokončím postprodukciu a odovzdám dohodnuté rozmery a formáty obrázkov.']],
     brief: 'Pošlite aktuálne pôdorysy, rezy, pohľady a relevantné konštrukčné detaily alebo existujúci 3D model vrátane modelu z Archicadu. Priložte materiálové referencie, informácie o pozemku, požadované zábery a účel vizualizácií.',

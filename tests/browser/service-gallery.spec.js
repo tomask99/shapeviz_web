@@ -9,7 +9,7 @@ for (const width of [390,1440]) for (const locale of ['sk','en']) {
     await page.getByRole('button',{name:locale==='sk' ? /Odmietnuť analytiku/ : /Decline analytics/}).click();
     const links=page.locator('[data-service-image]');
     const dialog=page.locator('.service-lightbox');
-    await expect(links).toHaveCount(10);
+    await expect(links).toHaveCount(12);
     for (const link of await links.all()) {
       await expect(link).toHaveAccessibleName(/.+/);
       await link.click();

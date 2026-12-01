@@ -1,3 +1,6 @@
+const sofaRoom = {"src":"/media/milenium-interior-1440.webp","small":"/media/milenium-interior-720.webp","width":1440,"height":960,"smallWidth":720};
+const kitchenDaylight = {"src":"/media/hero-interior-1920.webp","small":"/media/hero-interior-960.webp","width":1920,"height":2400,"smallWidth":960};
+const chairDetail = {"src":"/media/gallery/detail_02-1664.webp","small":"/media/gallery/detail_02-640.webp","width":1664,"height":2224,"smallWidth":640};
 const media = (folder, name, width, height, fullSize = 1920) => ({
   src: `/media/${folder}/${name}-${fullSize}.webp`,
   small: `/media/${folder}/${name}-720.webp`,
@@ -19,6 +22,9 @@ const chairVariants = media('modeling', 'swan-chair-variants', 1500, 1500, 1500)
 const chairSide = media('modeling', 'swan-chair-side', 1500, 1500, 1500);
 const chairWireframe = media('modeling', 'swan-chair-wireframe', 1500, 1500, 1500);
 const bedroom = media('modeling', 'bed-interior', 1920, 2133);
+
+const kitchenDetail = media('visualization', 'kitchen-drawer', 1792, 2304);
+const kitchenLifestyle = media('visualization', 'kitchen-lifestyle', 1920, 2400);
 
 const photo = (image, caption) => ({image, caption, alt:caption});
 
@@ -49,7 +55,19 @@ export const specialistServices = [
             photo(chairVariants,'Hotové rendery stoličiek s podrúčkami aj bez nich'),
           ],
         },
-        {id:'topologia-calunenia',label:'Ukážka 3D modelu',title:'Topológia čalúnenia v detaile',text:'Drôtený náhľad ukazuje, ako sieť kopíruje prešívané čalúnenie. Tvar záhybov je súčasťou samotnej geometrie a ostáva čitateľný pri zmene svetla aj pri záberoch zblízka.',layout:'wide',figures:[photo(furnitureMesh,'Drôtený 3D model gombíkového prešívania a záhybov látky')]}],
+        {id:'topologia-calunenia',label:'Ukážka 3D modelu',title:'Topológia čalúnenia v detaile',text:'Drôtený náhľad ukazuje, ako sieť kopíruje prešívané čalúnenie. Tvar záhybov je súčasťou samotnej geometrie a ostáva čitateľný pri zmene svetla aj pri záberoch zblízka.',layout:'wide',figures:[photo(furnitureMesh,'Drôtený 3D model gombíkového prešívania a záhybov látky')]},
+        {
+          id: "rendery-nabytku",
+          label: "Finálne rendery",
+          title: "Nábytok v štúdiu a v interiéri",
+          text: "Štúdiový záber ukazuje siluetu a členenie modulárnej sedačky. Render spálne ukazuje čalúnenú posteľ a textílie v dennom svetle.",
+          layout: "details",
+          figures: [
+            photo(studioSofa, 'Milenium / štúdiový render terakotovej modulárnej sedačky'),
+            photo(bedroom, 'Milenium / render čalúnenej postele s lavicou a textíliami'),
+          ],
+        },
+      ],
       process:[
         ['Referencie a rozmery','Z fotografií a výkresov určím tvar, mierku, členenie dielov a potrebnú úroveň detailu.'],
         ['Náhľad geometrie','Pred prípravou finálnych materiálov odsúhlasíme proporcie, švy a dôležité výrobné detaily.'],
@@ -85,7 +103,19 @@ export const specialistServices = [
             photo(chairVariants,'Finished renders of the chair with and without armrests'),
           ],
         },
-        {id:'upholstery-topology',label:'Modeling example',title:'How the mesh follows upholstery',text:'The wireframe shows geometry around the buttons and folds. Building those forms into the mesh preserves their shape across different lighting setups and close-up camera angles.',layout:'wide',figures:[photo(furnitureMesh,'Wireframe detail of button tufting and upholstery folds')]}],
+        {id:'upholstery-topology',label:'Modeling example',title:'How the mesh follows upholstery',text:'The wireframe shows geometry around the buttons and folds. Building those forms into the mesh preserves their shape across different lighting setups and close-up camera angles.',layout:'wide',figures:[photo(furnitureMesh,'Wireframe detail of button tufting and upholstery folds')]},
+        {
+          id: "furniture-render-previews",
+          label: "Finished renders",
+          title: "Furniture in the studio and in a room",
+          text: "The studio view shows the modular sofa’s silhouette and sections. The bedroom render shows an upholstered bed and textiles in daylight.",
+          layout: "details",
+          figures: [
+            photo(studioSofa, 'Milenium / studio render of a terracotta modular sofa'),
+            photo(bedroom, 'Milenium / render of an upholstered bed with a matching bench and textiles'),
+          ],
+        },
+      ],
       process:[['Reference review','I check the dimensions, photographs and required product variants.'],['Geometry preview','We review proportions and construction details before final material work.'],['Handoff','I package the model and agreed textures for your target workflow.']],
       brief:'Send dimensioned drawings or measured photographs from several angles. Include close-ups of seams and materials, the number of variants and the software you plan to use.',
       questions:[
@@ -116,7 +146,18 @@ export const specialistServices = [
           photo(living,'Obývačka s modulárnou sedačkou a priehľadom do kuchyne'),
           photo(kitchen,'Kuchyňa s kamenným ostrovčekom a nadväzujúcou jedálňou'),
         ],
-      }],
+      },
+        {
+          id: "kuchyna-celok-a-detail",
+          label: "Kuchynské CGI",
+          title: "Od celkového pohľadu po detail",
+          text: "Širší záber ukazuje materiály a dennú atmosféru. Detail otvorenej zásuvky približuje vnútorné vybavenie kuchyne.",
+          figures: [
+            photo(kitchenLifestyle, 'Presvetlená kuchyňa s postavou pri pracovnej doske'),
+            photo(kitchenDetail, 'Detail otvorených kuchynských zásuviek so sklenenými dózami'),
+          ],
+        },
+      ],
       process:[['Podklady a zábery','Prejdeme pôdorys, výšky, materiály a pohľady, ktoré má projekt ukázať.'],['Náhľad priestoru','Pripravím scénu a pracovné rendery na odsúhlasenie kamery, zariadenia a osvetlenia.'],['Finálne rendery','Po zapracovaní spätnej väzby vyrenderujem schválené zábery v dohodnutom rozlíšení.']],
       brief:'Pre nacenenie uveďte počet miestností, požadované pohľady a termín. Ak máte pôdorys s rozmermi, 3D model alebo referencie k zariadeniu, vložte do správy odkaz na súbory.',
       briefCta:'Požiadať o nacenenie vizualizácie',
@@ -138,7 +179,18 @@ export const specialistServices = [
         ['Materials and lighting','I use finish references to develop surfaces and agree on an appropriate daylight or artificial lighting setup.'],
         ['Detail views and alternatives','The same scene supports closer views and agreed alternatives for materials or lighting. I prepare output dimensions for the intended presentation or publication.'],
       ],
-      stories:[{id:'milenium-kitchen',label:'Milenium',title:'Two views of the same interior',text:'The living room and kitchen share a single lighting and material setup. A second camera gives the stone kitchen island and dining area the visual emphasis.',layout:'wide',figures:[photo(kitchen,'Kitchen render with a stone island, stools and an adjoining dining space')]}],
+      stories:[{id:'milenium-kitchen',label:'Milenium',title:'Two views of the same interior',text:'The living room and kitchen share a single lighting and material setup. A second camera gives the stone kitchen island and dining area the visual emphasis.',layout:'wide',figures:[photo(kitchen,'Kitchen render with a stone island, stools and an adjoining dining space')]},
+        {
+          id: "kitchen-wide-and-detail",
+          label: "Kitchen CGI",
+          title: "From the room to the detail",
+          text: "The wide shot shows the materials in daylight. A close-up of the open drawer shows the kitchen’s fittings and storage.",
+          figures: [
+            photo(kitchenLifestyle, 'Daylit kitchen with a person beside the worktop'),
+            photo(kitchenDetail, 'Close-up of open kitchen drawers with glass storage jars'),
+          ],
+        },
+      ],
       process:[['Plans and cameras','We agree on which spaces and features to show.'],['Draft renders','I share working images to review layout, lighting, materials and composition.'],['Final images','I render the approved views and deliver them at the agreed sizes.']],
       brief:'Send a dimensioned plan, ceiling heights and elevations or an existing 3D scene. Include furniture references, finishes, the required views and how the images will be used.',
       questions:[
@@ -162,7 +214,19 @@ export const specialistServices = [
         ['Detaily a materiálové varianty','Detailné zábery ukážu textúru, povrch alebo dôležité prvky balenia. Z pripraveného modelu môžu vzniknúť rendery s rôznymi farbami a etiketami.'],
         ['CGI záber do kampane','Pre banner, reklamu alebo prvý obrázok produktovej stránky navrhnem scénu s rekvizitami, nasvietením a kompozíciou podľa značky a formátu.'],
       ],
-      stories:[{id:'hevi-produktova-kampan',label:'Hevi / produktové CGI',title:'Dva produkty s vlastným vizuálnym svetom',text:'Pre Natural Sleep Elixir som použil mach, rastliny a zelené tóny. Deep Sleep Magnesium+ má svetlú skalnatú scénu, v ktorej vynikne fialové balenie. Oba zábery prepája kompozícia s levitujúcou dózou, viečkom a kapsulami.',layout:'wide',figures:[photo(magnesium,'Produktový render Hevi Deep Sleep Magnesium+ medzi svetlými skalami')]}],
+      stories:[{id:'hevi-produktova-kampan',label:'Hevi / produktové CGI',title:'Dva produkty s vlastným vizuálnym svetom',text:'Pre Natural Sleep Elixir som použil mach, rastliny a zelené tóny. Deep Sleep Magnesium+ má svetlú skalnatú scénu, v ktorej vynikne fialové balenie. Oba zábery prepája kompozícia s levitujúcou dózou, viečkom a kapsulami.',layout:'wide',figures:[photo(magnesium,'Produktový render Hevi Deep Sleep Magnesium+ medzi svetlými skalami')]},
+        {
+          id: "studiovy-packshot",
+          label: "Štúdiové CGI",
+          title: "Produkt a detail čalúnenia",
+          text: "Celkový záber ukáže tvar sedačky na čistom pozadí. Detailný render kresla zachytí štruktúru látky a oblú podrúčku.",
+          layout: "details",
+          figures: [
+            photo(studioSofa, 'Štúdiový render modulárnej sedačky na neutrálnom pozadí'),
+            photo(chairDetail, 'Detail zeleného čalúneného kresla so zreteľnou štruktúrou látky'),
+          ],
+        },
+      ],
       process:[['Podklady k produktu','Skontrolujem model alebo rozmery, materiály a grafiku etikety.'],['Náhľad kompozície','Pripravím pracovný záber na schválenie kamery, materiálov a svetla.'],['Katalógové a reklamné formáty','Vyrenderujem odsúhlasené pohľady a varianty v pomeroch strán potrebných pre jednotlivé použitia.']],
       brief:'Pošlite model alebo fotografie s rozmermi, grafiku etikety a referencie materiálov. Uveďte počet produktov, variantov, záberov a kde sa budú používať.',
       questions:[
@@ -201,6 +265,16 @@ export const specialistServices = [
             photo(magnesium,'Hevi Deep Sleep Magnesium+ campaign render framed by pale rocks'),
           ],
         },
+        {
+          id: "upholstery-closeup",
+          label: "Product detail",
+          title: "Fabric texture in a close-up",
+          text: "A close camera view shows the fabric weave and the shape of the upholstered arm.",
+          layout: "wide",
+          figures: [
+            photo(chairDetail, 'Close-up render of the green chair’s fabric and curved arm'),
+          ],
+        },
       ],
       process:[['Product references','I check the model, finishes and packaging artwork.'],['Composition preview','We review the product look, lighting and camera position before rendering.'],['Final delivery','I export the approved versions for product pages, catalogues and campaign formats.']],
       brief:'For a quote, list the products, variants and views you need, along with target dimensions, background and deadline. Include links to any product photographs, 3D files, finish references and packaging artwork.',
@@ -227,7 +301,19 @@ export const specialistServices = [
         ['Štýl podľa cieľového kupujúceho','Nábytok a farby vyberiem podľa typu nehnuteľnosti a referencií. Ak potrebujete porovnať dva štýly, obidva pripravím pre rovnaký pohľad.'],
         ['Séria záberov do inzerátu','Pri viacerých pohľadoch zosúladím umiestnenie nábytku, perspektívu a charakter svetla. Výstupy pripravím tak, aby sa dali zverejniť s označením virtuálneho zariadenia.'],
       ],
-      stories:[{id:'zariadenie-a-kompozicia',label:'Ukážka zariadeného priestoru',title:'Mierka nábytku a priechodnosť',text:'Táto kompletne renderovaná scéna ilustruje výber nábytku, zladenie materiálov a kompozíciu kamery. Pri stagingu z fotografie používam rovnaké princípy a rešpektujem perspektívu pôvodného záberu.',layout:'wide',figures:[photo(living,'Kompletne renderovaná obývacia časť so sedačkou, stolíkom a priechodom do kuchyne')]}],
+      stories:[{id:'zariadenie-a-kompozicia',label:'Ukážka zariadeného priestoru',title:'Mierka nábytku a priechodnosť',text:'Táto kompletne renderovaná scéna ilustruje výber nábytku, zladenie materiálov a kompozíciu kamery. Pri stagingu z fotografie používam rovnaké princípy a rešpektujem perspektívu pôvodného záberu.',layout:'wide',figures:[photo(living,'Kompletne renderovaná obývacia časť so sedačkou, stolíkom a priechodom do kuchyne')]},
+        {
+          id: "ukazky-stylu-interieru",
+          label: "Referencie pre zariadenie",
+          title: "Nábytok a svetlo v dvoch interiéroch",
+          text: "Renderované referencie ukazujú, ako môže výber nábytku, farieb a materiálov nadviazať na prirodzené svetlo miestnosti.",
+          layout: "details",
+          figures: [
+            photo(sofaRoom, 'Render obývačky s terakotovou sedačkou a vysokými oknami'),
+            photo(kitchenDaylight, 'Render kuchyne s tmavými skrinkami a svetlým ostrovom pri okne'),
+          ],
+        },
+      ],
       process:[['Fotografie a rozmery','Posúdim rozlíšenie, uhol a svetlo fotografií a dohodneme vhodné zábery.'],['Návrh zariadenia','Vopred zladíme štýl, funkciu miestnosti a umiestnenie hlavných kusov nábytku.'],['Hotové obrázky','Pripravím dohodnuté formáty na zverejnenie a odovzdám ich s informáciou o virtuálnom zariadení.']],
       brief:'Pošlite originálne fotografie prázdneho priestoru, pôdorys alebo základné rozmery, počet pohľadov a referencie štýlu. Pri viacerých miestnostiach uveďte, ktoré majú mať pri prezentácii prednosť.',
       questions:[
@@ -248,7 +334,19 @@ export const specialistServices = [
         ['Explore a style','I choose furniture and textiles based on the type of property and the visual references. If useful, we can agree on two options for the same image.'],
         ['Coherent listing images','For multiple views I keep furnishings consistent and match the lighting and perspective. I prepare the output for publication with a virtual staging label.'],
       ],
-      stories:[{id:'styling-and-layout',label:'Furnished interior example',title:'Space for furniture and circulation',text:'This fully rendered room illustrates furniture placement, finish choices and camera composition. When staging a photograph, I apply the same principles within the dimensions and viewpoint of the existing room.',layout:'wide',figures:[photo(living,'Rendered living area with sofa, coffee table and open circulation towards the kitchen')]}],
+      stories:[{id:'styling-and-layout',label:'Furnished interior example',title:'Space for furniture and circulation',text:'This fully rendered room illustrates furniture placement, finish choices and camera composition. When staging a photograph, I apply the same principles within the dimensions and viewpoint of the existing room.',layout:'wide',figures:[photo(living,'Rendered living area with sofa, coffee table and open circulation towards the kitchen')]},
+        {
+          id: "interior-styling-references",
+          label: "Furnishing references",
+          title: "Furniture and light in two interiors",
+          text: "These rendered references show how furnishings and finishes can work with the natural light in a room.",
+          layout: "details",
+          figures: [
+            photo(sofaRoom, 'Rendered living room with a terracotta sofa and tall windows'),
+            photo(kitchenDaylight, 'Rendered kitchen with dark cabinetry and a light island beside the window'),
+          ],
+        },
+      ],
       process:[['Photo review','I check source images, dimensions and which viewpoints work for the listing.'],['Furnishing proposal','We agree on the room function, style and placement of the main pieces.'],['Finished images','I deliver the agreed versions and identify the views that have been digitally staged.']],
       brief:'Send full-resolution photographs, a plan or basic room dimensions, the number of images and examples of the style you want. Identify the rooms that matter most to the listing.',
       questions:[

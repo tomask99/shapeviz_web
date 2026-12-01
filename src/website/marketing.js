@@ -1,3 +1,4 @@
+const studioProduct = {"src":"/media/articles/product-studio.webp","small":"/media/articles/product-studio-small.webp","width":1600,"height":1195,"smallWidth":800};
 const asset = (name, width = 1600, height = 2138) => ({src: `/media/marketing/${name}-1600.webp`, small: `/media/marketing/${name}-640.webp`, smallWidth: 640, width, height});
 const images = {
   sierra: asset('sierra'), valentina: asset('valentina'), campaign: asset('zing-campaign',896,1200),
@@ -46,8 +47,9 @@ export const marketingService = {
         figure(images.detail,'Zing Denim / product detail','Front view of a light denim sneaker worn on a raised foot'),
         figure(images.lifestyle,'Zing Denim / lifestyle view','Light denim sneaker worn outdoors in directional sunlight'),
       ]},
-      {id:'web-delivery',label:'Web and catalogue / image delivery',title:'Ready for your online presentation',text:'Alongside the renders, I can prepare web-sized exports, descriptive filenames, alt text and image descriptions, plus embedded metadata where the format and publishing system support it. These assets help your team publish accessible, clearly described product imagery as part of its SEO work.',layout:'wide',figures:[
+      {id:'web-delivery',label:'Web and catalogue / image delivery',title:'Ready for your online presentation',text:'Alongside the renders, I can prepare web-sized exports, descriptive filenames, alt text and image descriptions, plus embedded metadata where the format and publishing system support it. These assets help your team publish accessible, clearly described product imagery as part of its SEO work.',figures:[
         figure(images.catalog,'Loft / catalogue render','Cream modular corner sofa isolated on a white background'),
+        figure(studioProduct, "Milenium / catalogue packshot", "Terracotta modular sofa on a neutral studio background"),
       ]},
     ],
     process: [['Brand and campaign brief','We define the audience, desired feeling, product references, brand guidelines and the full list of images and formats.'],['Visual direction and production','I prepare a sample image for approval, then develop the series with 3D, AI or a combination of both, including the agreed material variants.'],['Review and delivery','We review product details and consistency across the series. I deliver the final formats and agreed image metadata for your publishing team.']],
@@ -95,8 +97,9 @@ export const marketingService = {
         figure(images.detail,'Zing Denim / detail produktu','Čelný detail svetlej denimovej tenisky na zdvihnutej nohe'),
         figure(images.lifestyle,'Zing Denim / lifestyle záber','Svetlá denimová teniska na nohe v exteriéri s výrazným slnečným svetlom'),
       ]},
-      {id:'web-delivery',label:'Web a katalóg / odovzdanie obrázkov',title:'Pripravené pre online prezentáciu',text:'K renderom viem pripraviť exporty vo veľkostiach vhodných na web, popisné názvy súborov, alternatívne texty a popisy obrázkov. Doplním aj vložené metadáta tam, kde ich podporuje formát a publikačný systém. Váš tím tak dostane podklady na prístupné a zrozumiteľne popísané produktové obrázky v rámci práce na SEO.',layout:'wide',figures:[
+      {id:'web-delivery',label:'Web a katalóg / odovzdanie obrázkov',title:'Pripravené pre online prezentáciu',text:'K renderom viem pripraviť exporty vo veľkostiach vhodných na web, popisné názvy súborov, alternatívne texty a popisy obrázkov. Doplním aj vložené metadáta tam, kde ich podporuje formát a publikačný systém. Váš tím tak dostane podklady na prístupné a zrozumiteľne popísané produktové obrázky v rámci práce na SEO.',figures:[
         figure(images.catalog,'Loft / katalógový render','Krémová modulárna rohová sedačka na bielom pozadí'),
+        figure(studioProduct, "Milenium / katalógový packshot", "Terakotová modulárna sedačka na neutrálnom štúdiovom pozadí"),
       ]},
     ],
     process: [['Značka a zadanie kampane','Dohodneme cieľovú skupinu, požadovanú emóciu, produktové referencie, pravidlá značky a zoznam obrázkov aj formátov.'],['Vizuálny smer a produkcia','Pripravím ukážkový vizuál na schválenie a následne vytvorím sériu pomocou 3D, AI alebo ich kombinácie vrátane dohodnutých materiálových variantov.'],['Kontrola a odovzdanie','Spoločne skontrolujeme detaily produktu a jednotnosť série. Odovzdám finálne formáty a dohodnuté metadáta k obrázkom pre tím, ktorý ich publikuje.']],
