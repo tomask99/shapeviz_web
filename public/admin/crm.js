@@ -1,6 +1,7 @@
 import {mountPlanner} from './planner.js';
 import {mountShopAdmin} from './shop.js';
 import {mountSiteEditing} from './site-editing.js';
+import {mountProductLinks} from './product-links.js';
 import {STATUSES,SERVICES,SOURCES,INDUSTRIES,PRIORITIES,label} from './crm-options.js';
 import {mountRelations} from './crm-relations.js';
 import {createPipeline} from './crm-pipeline.js';
@@ -75,6 +76,7 @@ export function createCrm({api,notify,timer:timeTracker}) {
     document.querySelector('#nav-cloud-storage')?.classList.remove('active');
     document.querySelector('#nav-shop')?.classList.remove('active');
     document.querySelector('#nav-site-editing')?.classList.remove('active');
+    document.querySelector('#nav-product-links')?.classList.remove('active');
     if (value) document.querySelectorAll('[data-view]').forEach(b=>b.classList.remove('active'));
   }
   function navigate(path, replace = false) {
@@ -222,6 +224,12 @@ export function createCrm({api,notify,timer:timeTracker}) {
   };
   function show() {
     activate(true);
+    if (/^\/admin\/links\/?$/.test(location.pathname)) {
+      document.querySelector('#nav-leads').classList.remove('active');
+      document.querySelector('#nav-product-links')?.classList.add('active');
+      cleanupDetail = mountProductLinks({root, api, notify});
+      return;
+    }
     if (/^\/admin\/site-editing\/?$/.test(location.pathname)) {
       document.querySelector('#nav-leads').classList.remove('active');
       document.querySelector('#nav-site-editing')?.classList.add('active');

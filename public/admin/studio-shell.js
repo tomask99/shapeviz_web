@@ -18,7 +18,7 @@ export function installStudioShell(){
  const websiteLabel = document.createElement('span');
  websiteLabel.className = 'eyebrow crm-nav-label';
  websiteLabel.textContent = 'Website';
- nav.append(websiteLabel, siteEditing);
+ nav.append(websiteLabel, siteEditing, nav.querySelector('#nav-product-links'));
  const search=nav.querySelector('button.secondary');
  if(search){search.className='quiet studio-search';search.setAttribute('aria-label','Search / Ctrl+K');search.innerHTML=svgIcon('search')+'<span>Search workspace</span><kbd>Ctrl K</kbd>';document.querySelector('.workspace>header .eyebrow').replaceWith(search);}
  const account=document.querySelector('.aside-bottom'),details=document.createElement('details');details.className='studio-account';

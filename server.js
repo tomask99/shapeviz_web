@@ -72,7 +72,7 @@ export function createApp({ publicDir = path.join(root, 'public'), presentations
     try { pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); }
     catch { res.writeHead(400).end('Bad request'); return; }
     const canonicalPath = pathname === '/index.html' ? '/' : pathname === '/shop/index.html' ? '/shop'
-      : /^\/(?:sk|en)(?:\/shop|\/(?:sluzby|services)\/[a-z0-9-]+)?\/$/.test(pathname) || ['/shop/', '/portfolio/'].includes(pathname) ? pathname.slice(0,-1) : null;
+      : /^\/(?:sk|en)(?:\/shop|\/(?:sluzby|services)\/[a-z0-9-]+)?\/$/.test(pathname) || ['/shop/', '/portfolio/', '/links/'].includes(pathname) ? pathname.slice(0,-1) : null;
     if (canonicalPath && ['GET','HEAD'].includes(req.method)) {
       res.writeHead(308, {Location:canonicalPath+new URL(req.url,'http://localhost').search}).end();return;
     }
@@ -81,7 +81,7 @@ export function createApp({ publicDir = path.join(root, 'public'), presentations
       const sitemap = pathname === '/sitemap.xml';
       res.writeHead(200,{'Content-Type':sitemap?'application/xml; charset=utf-8':'text/plain; charset=utf-8','Cache-Control':'public, max-age=3600'}).end(req.method==='HEAD'?undefined:sitemap?sitemapXml():robotsText());return;
     }
-    if (pathname === '/sitemap-articles.xml' || /^\/articles(?:\/[a-z0-9-]+)?\/?$/.test(pathname) || pathname === '/api/shop' || pathname === '/api/site-events' || pathname === '/sitemap-products.xml' || /^\/shop\/[a-z0-9-]+\/?$/.test(pathname)) { await website(req,res);return; }
+    if (pathname === '/links' || /^\/links\/go\/[^/]+\/?$/.test(pathname) || pathname === '/sitemap-articles.xml' || /^\/articles(?:\/[a-z0-9-]+)?\/?$/.test(pathname) || pathname === '/api/shop' || pathname === '/api/site-events' || pathname === '/sitemap-products.xml' || /^\/shop\/[a-z0-9-]+\/?$/.test(pathname)) { await website(req,res);return; }
     if (legalRoute(pathname) || ['/', '/index.html', '/portfolio', '/shop', '/shop/', '/shop/index.html'].includes(pathname) || /^\/(sk|en)(\/shop)?\/?$/.test(pathname) || /^\/(sk|en)\/(sluzby|services)\/[a-z0-9-]+\/?$/.test(pathname)) {await publicPage(req,res);return;}
     if (pathname === '/api/contact') { await contact(req, res); return; }
     if (pathname === '/api/files') { await files(req, res); return; }
@@ -106,7 +106,7 @@ export function createApp({ publicDir = path.join(root, 'public'), presentations
       res.setHeader('X-Robots-Tag','noindex, nofollow');res.setHeader('Referrer-Policy','no-referrer');
       await serveFile(req,res,path.join(publicDir,'admin/connections.html'),pathname,{'Cache-Control':'no-store'});return;
     }
-    if (pathname === '/adminlogin' || pathname === '/admin' || /^\/admin\/(?:leads(?:\/[^/.]+)?|ai-research(?:\/[^/.]+)?|pipeline|follow-ups|clients(?:\/[^/.]+)?|reports|projects|planner|time-tracker|cloud-storage|shop|site-editing)\/?$/.test(pathname)) {
+    if (pathname === '/adminlogin' || pathname === '/admin' || /^\/admin\/(?:leads(?:\/[^/.]+)?|ai-research(?:\/[^/.]+)?|pipeline|follow-ups|clients(?:\/[^/.]+)?|reports|projects|planner|time-tracker|cloud-storage|shop|site-editing|links)\/?$/.test(pathname)) {
       res.setHeader('X-Robots-Tag', 'noindex, nofollow');
       res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self' 'unsafe-inline' https://*.supabase.co https://gumroad.com https://assets.gumroad.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.supabase.co; frame-src 'self' blob: https://gumroad.com https://*.gumroad.com; img-src 'self' https://*.supabase.co data: blob:; media-src 'self' https://*.supabase.co blob:; font-src 'self' https://*.supabase.co data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
       await serveFile(req,res,path.join(publicDir,'admin/index.html'),pathname,{'Cache-Control':'no-store'});return;

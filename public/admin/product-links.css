@@ -1,0 +1,41 @@
+.product-links-toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.product-links-coupon {
+  margin-bottom: 24px;
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.product-links-coupon h2 { margin-bottom: 16px; }
+.product-links-coupon fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.product-links-coupon-fields { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 140px); gap: 10px 16px; }
+.product-links-coupon-fields input[name] { margin-bottom: 0; }
+.product-links-coupon p { margin: 12px 0 0; }
+.product-links-coupon p:empty { margin: 0; }
+.product-links-coupon [data-reload-coupon] { margin-top: 12px; }
+.admin-product-links .secondary, .product-links-toolbar .primary { display: inline-flex; align-items: center; gap: 8px; }
+.product-links-list { padding: 0; margin-block: 0 24px; list-style: none; }
+.product-link-row {
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr) minmax(80px, auto) auto;
+  gap: 18px;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+.product-link-row img, .product-link-current-cover { aspect-ratio: 1; object-fit: cover; background: var(--surface); }
+.product-link-summary { min-width: 0; overflow-wrap: anywhere; }
+.product-link-summary strong { display: block; }
+.product-link-count { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0; }
+.product-link-count dd { margin: 0; color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+.product-link-current-cover { width: 84px; border: 1px solid var(--line); margin-bottom: 8px; }
+.admin-product-links [data-save-error], .product-links-coupon [data-coupon-error] { color: #ffb990; }
+@media (max-width: 600px) {
+  .product-link-row { grid-template-columns: 48px minmax(0, 1fr) auto; gap: 8px 12px; }
+  .product-link-row img { width: 48px; height: 48px; }
+  .product-link-row .product-link-count { grid-column: 2; grid-row: 2; }
+  .product-link-row button { grid-column: 3; grid-row: 1 / span 2; justify-self: end; }
+}
+@media (max-width: 420px) {
+  .product-links-coupon-fields { grid-template-columns: minmax(0, 1fr); }
+}

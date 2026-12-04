@@ -76,7 +76,7 @@ const miniTimerRoot=document.createElement('div');$('.workspace > header').after
 installQuickNotes({api,notify});
 installCommandPalette({api,navigate:path=>path.startsWith('/admin?deck=')?location.assign(path):crm.navigate(path),createPresentation:()=>api('list').then(d=>{projects=d.projects;$('#new-dialog').showModal();}).catch(e=>notify(e.message))});
 const business=createBusinessOverview({api,notify});
-const isCrmPath=()=>/^\/admin\/(?:leads(?:\/[^/]+)?|ai-research(?:\/[^/]+)?|pipeline|follow-ups|clients(?:\/[^/]+)?|reports|projects|planner|time-tracker|cloud-storage|shop|site-editing)\/?$/.test(location.pathname);
+const isCrmPath=()=>/^\/admin\/(?:leads(?:\/[^/]+)?|ai-research(?:\/[^/]+)?|pipeline|follow-ups|clients(?:\/[^/]+)?|reports|projects|planner|time-tracker|cloud-storage|shop|site-editing|links)\/?$/.test(location.pathname);
 const clientNav=document.createElement('a');clientNav.id='nav-clients';clientNav.href='/admin/clients';clientNav.textContent='Clients';$('#nav-research').after(clientNav);clientNav.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.button!==0)return;e.preventDefault();crm.navigate('/admin/clients');};
 const reportsNav=document.createElement('a');reportsNav.href='/admin/reports';reportsNav.textContent='Reports';clientNav.after(reportsNav);reportsNav.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.button!==0)return;e.preventDefault();crm.navigate('/admin/reports');};
 const timeNav=document.createElement('a');timeNav.id='nav-time';timeNav.href='/admin/time-tracker';timeNav.innerHTML=svgIcon('clock')+' Time Tracker';clientNav.after(timeNav);timeNav.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.button!==0)return;e.preventDefault();crm.navigate('/admin/time-tracker');};
@@ -93,6 +93,16 @@ siteEditingNav.onclick = event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return;
   event.preventDefault();
   crm.navigate('/admin/site-editing');
+};
+const productLinksNav = document.createElement('a');
+productLinksNav.id = 'nav-product-links';
+productLinksNav.href = '/admin/links';
+productLinksNav.innerHTML = svgIcon('arrowUpRight') + '<span>Product Links</span>';
+siteEditingNav.after(productLinksNav);
+productLinksNav.onclick = event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+  event.preventDefault();
+  crm.navigate('/admin/links');
 };
 installStudioShell();
 async function enter(email){$('#login').hidden=true;$('#studio').hidden=false;timer.activate();$('#account').textContent=email;$('#today').textContent=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});if(isCrmPath())crm.show();else{await setView(locationView(),false);const deck=new URLSearchParams(location.search).get('deck');if(deck){if(projects.some(p=>p.deck_slug===deck))showDetail(deck);else notify('Presentation is not in the current library. Refresh or search the library.');}}}

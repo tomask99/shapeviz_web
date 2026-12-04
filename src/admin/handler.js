@@ -4,6 +4,7 @@ import {handleAbout} from '../website/about.js';
 import {handleArticles,articleActions,articleReads} from '../articles/store.js';
 import {handleGallery} from '../website/gallery.js';
 import {handlePortfolio, portfolioActions} from '../website/portfolio-store.js';
+import {handleProductLinks, productLinksActions, productLinksReads} from '../website/product-links-store.js';
 import {portfolioLimits} from '../../public/site/portfolio-fields.js';
 import {handlePlanner,plannerActions} from './planner.js';
 import {createProductPreviews} from '../shop/previews.js';
@@ -117,7 +118,7 @@ export function createAdminHandler({env = process.env, send = fetch, templatesRo
       if(action===MCP_ACTION&&req.method!=='POST')throw fail(405,'Use POST for the stateless MCP endpoint.');
       if(OAUTH_ADMIN_ACTIONS.includes(action)&&req.method!==(action==='oauth-connections'?'GET':'POST'))throw fail(405,'Use the required connection method.');
       if(action==='crm-tools-list'&&req.method!=='GET'||action==='crm-tools-call'&&req.method!=='POST')throw fail(405,'Use GET for the tool catalog and POST for tool calls.');
-      const readActions=['site-portfolio-list','site-about-list',...articleReads,'site-gallery-list','site-content-list','planner-list',...shopReadActions,...timeReads,...fileReadActions,'me','list','stats','website-stats','tracking-status','crm-list','crm-detail','crm-contacts','crm-notes','crm-activity','crm-pipeline','crm-followups','crm-presentations','crm-presentation-catalog','crm-presentation-stats','crm-presentation-company','crm-reply-summary','crm-tools-list',...researchReadActions];
+      const readActions=[...productLinksReads,'site-portfolio-list','site-about-list',...articleReads,'site-gallery-list','site-content-list','planner-list',...shopReadActions,...timeReads,...fileReadActions,'me','list','stats','website-stats','tracking-status','crm-list','crm-detail','crm-contacts','crm-notes','crm-activity','crm-pipeline','crm-followups','crm-presentations','crm-presentation-catalog','crm-presentation-stats','crm-presentation-company','crm-reply-summary','crm-tools-list',...researchReadActions];
       if(req.method==='GET' && ![...readActions,'crm-note-summaries','oauth-connections','crm-global-search','crm-sales-report','crm-clients','crm-client','crm-client-tasks','crm-project','crm-project-tasks','crm-project-notes','crm-projects','crm-workspace-projects','crm-saved-views','crm-overview','crm-recent-activity','crm-recipients','crm-recipient-stats','crm-signals','tracking-gate'].includes(action)) throw fail(405,'Use POST for this action.');
       if(req.method==='POST' && !/^application\/json\b/i.test(req.headers['content-type']||'')) throw fail(415,'JSON is required.');
       // A JSON string is escaped inside the transport envelope; the research validator
@@ -150,6 +151,11 @@ export function createAdminHandler({env = process.env, send = fetch, templatesRo
         return;
       }
       const {user,token}=await session(req,res);
+      if (productLinksActions.includes(action)) {
+        if (req.method !== (productLinksReads.includes(action) ? 'GET' : 'POST')) throw fail(405, 'Use the required product link method.');
+        reply(200, await handleProductLinks({action, body, call, env, user}));
+        return;
+      }
       if (portfolioActions.includes(action)) {
         if (req.method !== (action === 'site-portfolio-list' ? 'GET' : 'POST')) throw fail(405, 'Use the required portfolio method.');
         reply(200, await handlePortfolio({action, body, call, env, user}));
