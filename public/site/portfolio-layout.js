@@ -202,9 +202,9 @@ export function renderPortfolioLayout(content, locale, {origin, preview = false}
   const language = portfolioLanguages.flatMap(lang => {
     const name = settings[lang + 'Name'];
     const label = settings[lang + 'Link'];
-    return label ? [`<a href="/portfolio${lang === 'en' ? '?lang=en' : ''}" lang="${lang}"${name ? ` aria-label="${escape(name)}"` : ''}${lang === locale ? ' aria-current="true"' : ''}>${escape(label)}</a>`] : [];
+    return label ? [`<a href="/portfolio${lang === 'sk' ? '?lang=sk' : ''}" lang="${lang}"${name ? ` aria-label="${escape(name)}"` : ''}${lang === locale ? ' aria-current="true"' : ''}>${escape(label)}</a>`] : [];
   }).join('');
-  const pageUrl = origin + (sk ? '/portfolio' : '/portfolio?lang=en');
+  const pageUrl = origin + (sk ? '/portfolio?lang=sk' : '/portfolio');
   const description = escape(settings.description);
   const socialImage = cover ? new URL(imageSource(cover), origin).href : '';
   const pageTitle = escape(settings.title || 'Portfolio');

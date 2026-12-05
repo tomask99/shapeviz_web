@@ -136,7 +136,7 @@ export function createPublicPageHandler({publicDir = path.resolve('public'), env
     const portfolio = /^\/portfolio\/?$/.test(url.pathname) || (isApi && url.searchParams.get('page') === 'portfolio');
     const explicit = route?.[1] || serviceRoute?.[1] || (isApi && supportedLanguages.includes(url.searchParams.get('locale')) ? url.searchParams.get('locale') : null);
     const shop = !!route?.[2] || /^\/shop(?:\/|\/index.html)?$/.test(url.pathname) || (isApi && url.searchParams.get('page') === 'shop');
-    const locale = portfolio ? (url.searchParams.get('lang') === 'en' ? 'en' : 'sk') : explicit || preferredLanguage(req.headers, env);
+    const locale = portfolio ? (url.searchParams.get('lang') === 'sk' ? 'sk' : 'en') : explicit || preferredLanguage(req.headers);
     const serviceSlug = serviceRoute?.[3] || (isApi ? url.searchParams.get('service') : null);
     const service = serviceSlug ? findService(locale, serviceSlug) : null;
     if ((serviceSlug && !service) || (serviceRoute && serviceRoute[2] !== (locale==='sk'?'sluzby':'services'))) {
@@ -156,7 +156,7 @@ export function createPublicPageHandler({publicDir = path.resolve('public'), env
           .replace('</body>',()=>`<script id="shop-initial-data" type="application/json">${JSON.stringify(catalog).replace(/</g,'\\u003c')}</script></body>`);
         if(env.VERCEL_ENV!=='preview')body=body.replace('content="noindex,nofollow"','content="index,follow,max-image-preview:large"');
       }
-      const headers = {'Content-Type': 'text/html; charset=utf-8', 'Content-Language': locale, 'Cache-Control': 'private, no-store', Vary: 'Cookie, Accept-Language, X-Vercel-IP-Country', 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'strict-origin-when-cross-origin'};
+      const headers = {'Content-Type': 'text/html; charset=utf-8', 'Content-Language': locale, 'Cache-Control': 'private, no-store', Vary: 'Cookie', 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'strict-origin-when-cross-origin'};
       if (explicit) headers['Set-Cookie'] = `sv_language=${locale}; Path=/; Max-Age=31536000; SameSite=Lax; HttpOnly${env.VERCEL === '1' ? '; Secure' : ''}`;
       if (portfolio || (shop&&!catalog?.launched) || env.VERCEL_ENV === 'preview') headers['X-Robots-Tag'] = 'noindex, nofollow';
       headers['Content-Security-Policy'] = shop

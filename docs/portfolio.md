@@ -1,6 +1,7 @@
 # Shareable portfolio
 
-`/portfolio` defaults to Slovak; `/portfolio?lang=en` is English. Both the HTML
+`/portfolio` defaults to English. The language switch links to Slovak at
+`/portfolio?lang=sk`. Both the HTML
 and HTTP response specify `noindex, nofollow`. The page is deliberately absent
 from the sitemap and main navigation. It remains publicly accessible by URL.
 

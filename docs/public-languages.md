@@ -7,10 +7,9 @@ Gumroad controls its own embedded product and checkout content.
 - `/sk` and `/en` select an explicit language; `/sk/shop` and `/en/shop` do the
   same for the shop. These routes also remember the selection in a first-party,
   HttpOnly `sv_language` cookie for one year.
-- `/` and `/shop` use the saved choice first, then Slovak for the trusted Vercel
-  country header `SK`, then the highest-ranked supported browser language.
-  English is the fallback. Country detection needs no external lookup or browser
-  location permission. Local development uses browser preferences.
+- `/` and `/shop` default to English until a visitor chooses a language.
+  The saved choice takes precedence on return visits. Country and browser
+  language settings do not affect the selection.
 - SK / EN links work without JavaScript. With JavaScript they also retain the
   current query string and section anchor.
 - HTML, metadata, accessible names and image descriptions are translated on the
@@ -61,7 +60,7 @@ no ratings, pricing, address or other unverified business facts are added.
 The build generates `dist/sitemap.xml` and `dist/robots.txt`; the local server
 serves the same content. The sitemap contains ten canonical URLs: `/sk`, `/en`
 and four services in both languages. It includes reciprocal language alternatives
-and primary images. The automatic-language root is x-default for the homepage;
+and primary images. The root is x-default for the homepage;
 each service uses its English page as x-default. Existing
 noindex shop/private routes are excluded; they remain crawlable so search engines
 can see their noindex directives. Preview HTML responses also send noindex.

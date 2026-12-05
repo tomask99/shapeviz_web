@@ -28,10 +28,13 @@ for(const width of [320,390,768,1440])test(`Slovak public page and language sele
  expect(errors).toEqual([]);
 });
 
-test('browser language selects Slovak, contact feedback and media controls stay localized',async({browser})=>{
+test('Slovak browser starts in English and can switch to localized contact and media controls',async({browser})=>{
  const context=await browser.newContext({locale:'sk-SK',reducedMotion:'reduce'});const page=await context.newPage();
  try{
-  await page.goto('/');await expect(page.locator('html')).toHaveAttribute('lang','sk');
+  await page.goto('/');await expect(page.locator('html')).toHaveAttribute('lang','en');
+  await expect(page.getByRole('link',{name:'English',exact:true})).toHaveAttribute('aria-current','true');
+  await page.getByRole('link',{name:'Slovenčina',exact:true}).click();
+  await expect(page).toHaveURL(/\/sk$/);await expect(page.locator('html')).toHaveAttribute('lang','sk');
   await page.getByRole('button',{name:'Zapnúť zvuk videa',exact:true}).first().click();
   await expect(page.getByRole('button',{name:'Vypnúť zvuk videa',exact:true}).first()).toHaveAttribute('aria-pressed','true');
   await page.getByRole('button',{name:'Prehrať video',exact:true}).first().click();
@@ -67,8 +70,10 @@ test('Slovak shop has translated filters and preserves product content',async({p
 test('language selection and translated content work without JavaScript',async({browser})=>{
  const context=await browser.newContext({javaScriptEnabled:false,locale:'sk-SK'});
  try{
-  const page=await context.newPage();await page.goto('/');await expect(page.locator('html')).toHaveAttribute('lang','sk');
+  const page=await context.newPage();await page.goto('/');await expect(page.locator('html')).toHaveAttribute('lang','en');
+  await page.getByRole('link',{name:'Slovenčina',exact:true}).click();await expect(page.locator('html')).toHaveAttribute('lang','sk');
   await expect(page.locator('noscript p').last()).toContainText('zapnite JavaScript');
+  await page.goto('/');await expect(page.locator('html')).toHaveAttribute('lang','sk');
   await page.getByRole('link',{name:'English',exact:true}).click();await expect(page.locator('html')).toHaveAttribute('lang','en');
   await page.goto('/');await expect(page.locator('html')).toHaveAttribute('lang','en');
  }finally{await context.close();}

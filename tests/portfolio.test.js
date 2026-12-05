@@ -49,12 +49,14 @@ test('portfolio direct route and deployment rewrite return noindex for GET and H
   try {
     const config=JSON.parse(await readFile('vercel.json','utf8'));
     const rewrite=config.rewrites.find(rule=>rule.source==='/portfolio');assert.ok(rewrite);
-    for(const route of ['/portfolio',rewrite.destination])for(const lang of ['sk','en'])for(const method of ['GET','HEAD']) {
-      const response=await fetch(origin+route+(route.includes('?')?'&':'?')+'lang='+lang,{method});
+    for(const route of ['/portfolio',rewrite.destination])for(const lang of [null,'sk','en'])for(const method of ['GET','HEAD']) {
+      const url = new URL(route, origin);
+      if (lang) url.searchParams.set('lang', lang);
+      const response=await fetch(url,{method,headers:{'accept-language':'sk-SK'}});
       assert.equal(response.status,200);assert.match(response.headers.get('x-robots-tag'),/noindex/);
-      assert.equal(response.headers.get('content-language'),lang);
+      assert.equal(response.headers.get('content-language'),lang ?? 'en');
       const body=await response.text();
-      if(method==='HEAD')assert.equal(body,'');else assert.ok(body.includes(`<html lang="${lang}">`));
+      if(method==='HEAD')assert.equal(body,'');else assert.ok(body.includes(`<html lang="${lang ?? 'en'}">`));
     }
     const redirect=await fetch(origin+'/portfolio/?lang=en',{redirect:'manual'});
     assert.equal(redirect.status,308);assert.equal(redirect.headers.get('location'),'/portfolio?lang=en');
@@ -106,7 +108,7 @@ test('owner publishes a validated portfolio snapshot while stale writes and fore
     assert.equal(saved.content.blocks[1].images[0].small, media.thumb.publicUrl);
     assert.equal((await post('save', {version:1, content})).status, 409);
 
-    const publicPage = await fetch(origin + '/portfolio');
+    const publicPage = await fetch(origin + '/portfolio?lang=sk');
     const html = await publicPage.text();
     assert.equal(publicPage.headers.get('x-robots-tag'), 'noindex, nofollow');
     assert.ok(html.indexOf('id="pucci"') < html.indexOf('id="louis-vuitton"'));

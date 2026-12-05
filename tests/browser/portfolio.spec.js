@@ -13,7 +13,7 @@ test('portfolio arrows show the new preview while its original loads and ignore 
     await route.fulfill({path:'public/media/portfolio/pdf-5-2.webp'}).catch(() => {});
   });
   try {
-    await page.goto('/portfolio');
+    await page.goto('/portfolio?lang=sk');
     const mcm = page.locator('#mcm .portfolio-grid img');
     await mcm.first().scrollIntoViewIfNeeded();
     await mcm.nth(1).evaluate(img => img.decode());
@@ -42,7 +42,7 @@ test('portfolio arrows show the new preview while its original loads and ignore 
 for (const width of [390, 1536]) {
   test(`MCM thumbnails and enlarged photos fill the available width or height at ${width}px`, async ({page}) => {
     await page.setViewportSize({width, height:940});
-    await page.goto('/portfolio');
+    await page.goto('/portfolio?lang=sk');
     const thumbnails = page.locator('#mcm .portfolio-grid img');
     const count = await thumbnails.count();
     expect(count).toBeGreaterThan(1);
@@ -127,6 +127,9 @@ for (const width of [390, 1536]) {
       await expect(panel.getByRole('status')).toHaveText('Portfolio published');
 
       await page.goto(origin + '/portfolio');
+      await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+      await page.getByRole('link', {name:'Slovenčina', exact:true}).click();
+      await expect(page).toHaveURL(origin + '/portfolio?lang=sk');
       const first = page.locator('main > section').first();
       await expect(first.getByRole('heading', {name:'Nový projekt'})).toBeVisible();
       await expect(first.locator('.portfolio-project-copy p')).toHaveCount(2);
@@ -166,7 +169,8 @@ for (const width of [390, 1536]) {
       await expect(dialog).toBeHidden();
       await expect(imagePreview).toBeFocused();
 
-      await page.goto(origin + '/portfolio?lang=en');
+      await page.getByRole('link', {name:'English', exact:true}).click();
+      await expect(page).toHaveURL(origin + '/portfolio');
       await expect(page.getByRole('heading', {name:'English project'})).toBeVisible();
       await expect(page.getByText('Prvý odsek')).toHaveCount(0);
       await expect.poll(() => page.locator('html').evaluate(node => node.scrollWidth <= innerWidth)).toBe(true);

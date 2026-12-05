@@ -7,14 +7,12 @@ import {preferredLanguage} from '../src/website/language.js';
 import {renderPublicPage} from '../src/website/page.js';
 import {translate} from '../public/i18n/messages.js';
 
-test('language respects manual choice, trusted SK country and weighted browser fallback', () => {
-  assert.equal(preferredLanguage({'x-vercel-ip-country':'SK','accept-language':'en-US'}, {VERCEL:'1'}),'sk');
-  assert.equal(preferredLanguage({cookie:'other=1; sv_language=en','x-vercel-ip-country':'SK'}, {VERCEL:'1'}),'en');
-  assert.equal(preferredLanguage({'x-vercel-ip-country':'SK','accept-language':'en-US'}, {}),'en');
-  assert.equal(preferredLanguage({'accept-language':'de,sk-SK;q=0.9,en;q=0.8'}),'sk');
-  assert.equal(preferredLanguage({'accept-language':'en;q=0.8,sk;q=0.2'}),'en');
-  assert.equal(preferredLanguage({'accept-language':'sk;q=0,en;q=1'}),'en');
-  assert.equal(preferredLanguage({cookie:'sv_language=invalid','accept-language':'sk-SK'}),'sk');
+test('language uses a saved choice and defaults to English independently of country and browser', () => {
+  const headers = {'x-vercel-ip-country':'SK','accept-language':'sk-SK,sk;q=0.9,en;q=0.8'};
+  assert.equal(preferredLanguage(headers),'en');
+  assert.equal(preferredLanguage({...headers,cookie:'other=1; sv_language=en'}),'en');
+  assert.equal(preferredLanguage({...headers,cookie:'other=1; sv_language=sk'}),'sk');
+  assert.equal(preferredLanguage({...headers,cookie:'sv_language=invalid'}),'en');
   assert.equal(preferredLanguage({}),'en');
 });
 
@@ -41,13 +39,24 @@ test('localized HTTP pages work without scripts, persist selection and isolate a
   const server=createApp({env:{VERCEL:'1'}});await new Promise(r=>server.listen(0,'127.0.0.1',r));
   const origin=`http://127.0.0.1:${server.address().port}`;
   try{
-    const auto=await fetch(origin,{headers:{'x-vercel-ip-country':'SK','accept-language':'en'}});
-    assert.equal(auto.headers.get('content-language'),'sk');assert.match(auto.headers.get('cache-control'),/no-store/);
-    assert.match(await auto.text(),/DÁVAM/);
-    const english=await fetch(origin+'/en',{headers:{'x-vercel-ip-country':'SK'}});
-    assert.equal(english.headers.get('content-language'),'en');assert.match(english.headers.get('set-cookie'),/sv_language=en;.*HttpOnly; Secure/);
-    const saved=await fetch(origin,{headers:{cookie:'sv_language=en','x-vercel-ip-country':'SK'}});
-    assert.equal(saved.headers.get('content-language'),'en');
+    const headers={'x-vercel-ip-country':'SK','accept-language':'sk-SK'};
+    for (const path of ['/', '/shop']) {
+      const initial=await fetch(origin+path,{headers});
+      assert.equal(initial.headers.get('content-language'),'en');
+      assert.match(initial.headers.get('cache-control'),/no-store/);
+      assert.equal(initial.headers.get('vary'),'Cookie');
+      assert.equal(initial.headers.get('set-cookie'),null);
+      assert.match(await initial.text(),/<html lang="en">/);
+    }
+    const slovak=await fetch(origin+'/sk',{headers});
+    assert.equal(slovak.headers.get('content-language'),'sk');
+    assert.match(slovak.headers.get('set-cookie'),/sv_language=sk;.*HttpOnly; Secure/);
+    assert.match(await slovak.text(),/DÁVAM/);
+    const saved=await fetch(origin,{headers:{cookie:'sv_language=sk'}});
+    assert.equal(saved.headers.get('content-language'),'sk');
+    const english=await fetch(origin+'/en',{headers:{...headers,cookie:'sv_language=sk'}});
+    assert.equal(english.headers.get('content-language'),'en');
+    assert.match(english.headers.get('set-cookie'),/sv_language=en;.*HttpOnly; Secure/);
     for(const url of ['/sk/shop','/api/site-events?route=page&page=shop&locale=sk']){
       const shop=await fetch(origin+url);assert.match(await shop.text(),/Obchod · Shapeviz/);
       assert.match(shop.headers.get('content-security-policy'),/frame-src https:\/\/gumroad.com/);
